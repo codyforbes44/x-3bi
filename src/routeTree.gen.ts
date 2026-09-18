@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as VoiceAiRouteImport } from './routes/voice-ai'
@@ -17,6 +18,11 @@ import { Route as VoiceAiRouteImport } from './routes/voice-ai'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -37,12 +43,14 @@ const VoiceAiRoute = VoiceAiRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/voice-ai': typeof VoiceAiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/voice-ai': typeof VoiceAiRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/voice-ai': typeof VoiceAiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pricing' | '/services' | '/voice-ai'
+  fullPaths: '/' | '/about' | '/pricing' | '/services' | '/voice-ai'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pricing' | '/services' | '/voice-ai'
-  id: '__root__' | '/' | '/pricing' | '/services' | '/voice-ai'
+  to: '/' | '/about' | '/pricing' | '/services' | '/voice-ai'
+  id: '__root__' | '/' | '/about' | '/pricing' | '/services' | '/voice-ai'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   PricingRoute: typeof PricingRoute
   ServicesRoute: typeof ServicesRoute
   VoiceAiRoute: typeof VoiceAiRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   PricingRoute: PricingRoute,
   ServicesRoute: ServicesRoute,
   VoiceAiRoute: VoiceAiRoute,
