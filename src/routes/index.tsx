@@ -118,7 +118,7 @@ function Index() {
               key={s.slug}
               to={s.to}
               className={`panel group p-6 transition-colors hover:border-primary/60 ${
-                i < 2 ? "md:col-span-3" : "md:col-span-2"
+                i < 2 ? "md:col-span-3" : i === 5 ? "md:col-span-6" : "md:col-span-2"
               }`}
             >
               <s.icon className="size-5 text-primary" />
