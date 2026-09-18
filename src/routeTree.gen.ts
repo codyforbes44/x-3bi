@@ -16,6 +16,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TwilioConsentRouteImport } from './routes/twilio-consent'
 import { Route as VoiceAiRouteImport } from './routes/voice-ai'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 
@@ -54,6 +55,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TwilioConsentRoute = TwilioConsentRouteImport.update({
+  id: '/twilio-consent',
+  path: '/twilio-consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VoiceAiRoute = VoiceAiRouteImport.update({
   id: '/voice-ai',
   path: '/voice-ai',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/twilio-consent': typeof TwilioConsentRoute
   '/voice-ai': typeof VoiceAiRoute
   '/api/contact': typeof ApiContactRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/twilio-consent': typeof TwilioConsentRoute
   '/voice-ai': typeof VoiceAiRoute
   '/api/contact': typeof ApiContactRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/twilio-consent': typeof TwilioConsentRoute
   '/voice-ai': typeof VoiceAiRoute
   '/api/contact': typeof ApiContactRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/services'
     | '/terms'
+    | '/twilio-consent'
     | '/voice-ai'
     | '/api/contact'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/services'
     | '/terms'
+    | '/twilio-consent'
     | '/voice-ai'
     | '/api/contact'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/services'
     | '/terms'
+    | '/twilio-consent'
     | '/voice-ai'
     | '/api/contact'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
+  TwilioConsentRoute: typeof TwilioConsentRoute
   VoiceAiRoute: typeof VoiceAiRoute
   ApiContactRoute: typeof ApiContactRoute
 }
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/twilio-consent': {
+      id: '/twilio-consent'
+      path: '/twilio-consent'
+      fullPath: '/twilio-consent'
+      preLoaderRoute: typeof TwilioConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/voice-ai': {
       id: '/voice-ai'
       path: '/voice-ai'
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
+  TwilioConsentRoute: TwilioConsentRoute,
   VoiceAiRoute: VoiceAiRoute,
   ApiContactRoute: ApiContactRoute,
 }

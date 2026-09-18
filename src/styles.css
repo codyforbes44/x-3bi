@@ -129,3 +129,18 @@
   text-transform: uppercase;
   color: var(--color-primary);
 }
+
+@layer base {
+  .legal-body h2 {
+    color: var(--color-foreground);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 2rem;
+  }
+
+  .legal-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
