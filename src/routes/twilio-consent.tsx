@@ -18,6 +18,8 @@ export const Route = createFileRoute("/twilio-consent")({
       },
       { property: "og:url", content: "https://3bi.io/twilio-consent" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://3bi.io/og-home.jpg" },
+      { name: "twitter:image", content: "https://3bi.io/og-home.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://3bi.io/twilio-consent" }],

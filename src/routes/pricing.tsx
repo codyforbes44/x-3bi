@@ -35,7 +35,7 @@ const tiers = [
 function PricingPage() {
   return (
     <>
-      <PageHero eyebrow="Pricing" title="Straightforward pricing. No surprises.">
+      <PageHero eyebrow="Pricing" title="3BI pricing: straightforward, no surprises.">
         Here's what things typically cost. Every project starts with a free chat and a written plan, so you'll know the number before we start.
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-14">

@@ -48,7 +48,7 @@ function ContactPage() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let's talk.">
+      <PageHero eyebrow="Contact" title="Contact 3BI: let's talk.">
         Quick question or big idea — send it over. A real person replies within one business day (usually sooner). Want the full walkthrough?{" "}
         <Link to="/get-started" className="text-primary underline underline-offset-4">Try our 2-minute get-started form</Link>.
       </PageHero>

@@ -4,14 +4,15 @@ type SeoImage = { path: string; alt: string; width?: number; height?: number };
 
 export function seo({ title, description, path, image }: { title: string; description: string; path: string; image?: SeoImage }) {
   const url = `${SITE_URL}${path}`;
-  const imageMeta = image
+  const img = image ?? { path: "/og-home.jpg", alt: "3BI: your local AI team in Durant, OK" };
+  const imageMeta = img
     ? [
-        { property: "og:image", content: `${SITE_URL}${image.path}` },
-        { property: "og:image:width", content: String(image.width ?? 1200) },
-        { property: "og:image:height", content: String(image.height ?? 630) },
-        { property: "og:image:alt", content: image.alt },
-        { name: "twitter:image", content: `${SITE_URL}${image.path}` },
-        { name: "twitter:image:alt", content: image.alt },
+        { property: "og:image", content: `${SITE_URL}${img.path}` },
+        { property: "og:image:width", content: String(img.width ?? 1200) },
+        { property: "og:image:height", content: String(img.height ?? 630) },
+        { property: "og:image:alt", content: img.alt },
+        { name: "twitter:image", content: `${SITE_URL}${img.path}` },
+        { name: "twitter:image:alt", content: img.alt },
       ]
     : [];
   return {
