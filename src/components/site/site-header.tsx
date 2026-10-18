@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/site/brand-mark";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, Phone, MessageSquare, ArrowUpRight } from "lucide-react";
@@ -25,7 +26,7 @@ const plain = [
 function Logo({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" className="flex items-center gap-2.5" onClick={onClick} aria-label="3BI home">
-      <span className="glow-ring grid size-8 place-items-center rounded-md bg-surface font-display text-sm font-bold text-primary">3</span>
+      <BrandMark />
       <span className="font-display text-base font-semibold tracking-tight">Ʒʙɪ</span>
     </Link>
   );

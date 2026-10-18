@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/site/brand-mark";
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { solutions } from "@/lib/solutions";
@@ -11,7 +12,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-5">
         <div className="sm:col-span-2">
           <div className="flex items-center gap-2.5">
-            <span className="glow-ring grid size-8 place-items-center rounded-md bg-surface font-display text-sm font-bold text-primary">3</span>
+            <BrandMark />
             <span className="font-display text-base font-semibold">Ʒʙɪ</span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
