@@ -127,7 +127,7 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-4rem)] flex-col bg-background lg:hidden">
+        <div className="absolute inset-x-0 top-full z-50 flex flex-col bg-background lg:hidden" style={{ height: "calc(100dvh - 4rem)" }}>
           <nav className="flex-1 overflow-y-auto px-5 py-2" aria-label="Mobile">
             {groups.map((g) => (
               <div key={g.id} className="border-b border-border/60">
