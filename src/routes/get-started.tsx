@@ -57,7 +57,7 @@ function GetStarted() {
 
   async function submit() {
     const check = contactSchema.safeParse(d);
-    if (!check.success) { setErr(check.error.issues[0].message); return; }
+    if (!check.success) { setErr(check.error.issues[0]?.message ?? "Please check your details"); return; }
     setErr(null); setSending(true);
     try {
       const res = await fetch("/api/contact", {

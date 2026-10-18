@@ -91,9 +91,9 @@ function SolutionsPage() {
           {!done ? (
             <>
               <p className="mt-1 font-mono text-xs text-muted-foreground">Question {step + 1} of {quiz.length}</p>
-              <p className="mt-4 text-lg">{quiz[step].q}</p>
+              <p className="mt-4 text-lg">{quiz[step]?.q}</p>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                {quiz[step].options.map((o) => (
+                {quiz[step]?.options.map((o) => (
                   <button
                     key={o.label}
                     type="button"
