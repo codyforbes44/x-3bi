@@ -6,7 +6,6 @@ import {
   useRouter,
   HeadContent,
   Scripts,
-  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -39,7 +38,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
+function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -80,11 +79,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ʒʙɪ | Local AI Help & Tools in Durant, OK" },
+      { title: "Ʒʙɪ | Modern Engineering & Cognitive Automation" },
       {
         name: "description",
         content:
-          "3BI is a local AI resources provider in Durant, OK offering AI products and services.",
+          "3BI builds sovereign systems: Voice AI, custom applications, websites, agentic automation, and security inspections.",
       },
       { property: "og:site_name", content: "Ʒʙɪ (3BI)" },
       { property: "og:type", content: "website" },
@@ -99,19 +98,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
-      },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "3BI (Ʒʙɪ)",
-          url: "https://3bi.io",
-          email: "support@3bi.io",
-          telephone: "+1-580-238-4777",
-        }),
       },
     ],
   }),
@@ -142,7 +128,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
-        <main className="flex-1 pb-24 lg:pb-0">
+        <main className="flex-1 pb-20 md:pb-0">
           {/* Required: nested routes render here. */}
           <Outlet />
         </main>
