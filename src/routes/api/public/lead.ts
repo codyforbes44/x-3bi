@@ -64,7 +64,7 @@ export const Route = createFileRoute("/api/public/lead")({
 
         // Friendly confirmation to the visitor (best effort).
         if (d.kind !== "helper" || d.email) {
-          const first = d.name ? esc(d.name.split(" ")[0]) : "there";
+          const first = d.name ? esc(d.name.split(" ")[0] ?? "there") : "there";
           const body =
             d.kind === "newsletter"
               ? "You're on the list! We'll send practical, no-hype AI tips now and then. Unsubscribe anytime by replying."
