@@ -85,6 +85,10 @@ function Index() {
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.tagline}</p>
             </a>
           ))}
+          <Link to="/solutions" className="panel flex flex-col justify-center p-5 text-primary transition-colors hover:border-primary/60 lg:col-span-2">
+            <span className="text-lg font-semibold">Compare all {solutions.length} tools →</span>
+            <span className="mt-1.5 text-sm text-muted-foreground">See who each one is for and how they work together.</span>
+          </Link>
         </div>
       </section>
 

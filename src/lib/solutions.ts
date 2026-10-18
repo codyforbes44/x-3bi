@@ -1,4 +1,4 @@
-import { CalendarCheck, Globe2, Briefcase, Cpu, ListChecks, PhoneCall, type LucideIcon } from "lucide-react";
+import { CalendarCheck, Globe2, Briefcase, Cpu, ListChecks, PhoneCall, Smartphone, type LucideIcon } from "lucide-react";
 
 export type Solution = {
   slug: string;
@@ -12,6 +12,7 @@ export type Solution = {
   pairNote: string;
   service: string;
   starter?: boolean;
+  priceNote?: string;
 };
 
 export const solutions: Solution[] = [
@@ -88,6 +89,20 @@ export const solutions: Solution[] = [
     pairNote: "Books callers right into BookMe.",
     service: "automation",
     starter: true,
+  },
+  {
+    slug: "sixvox",
+    name: "SixVox",
+    url: "https://sixvox.3bi.io",
+    icon: Smartphone,
+    tagline: "The business line that picks up when you can't.",
+    forWho: "Plumbers, HVAC, electricians, cleaners, handymen, landscapers, and crews of 2–5.",
+    bullets: ["Answers calls while you're on a job", "Books the job into your calendar and texts a confirmation", "Texts back every missed caller and screens spam"],
+    pairsWith: "voice",
+    pairNote: "SixVox is built for trades crews; Voice is the full AI receptionist for bigger teams.",
+    service: "automation",
+    starter: true,
+    priceNote: "From $29/mo · 14 days free",
   },
 ];
 
