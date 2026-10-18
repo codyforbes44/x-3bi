@@ -5,13 +5,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { interestOptions } from "@/lib/services";
+import { interestOptions as serviceInterests } from "@/lib/services";
+import { solutions, solutionBySlug } from "@/lib/solutions";
+
+const interestOptions = [...serviceInterests, ...solutions.map((s) => `${s.name} (tool)`).filter((x) => !serviceInterests.includes(x))];
 import { submitLead } from "@/lib/lead";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/get-started")({
   component: GetStarted,
+  validateSearch: (s: Record<string, unknown>): { solution?: string } =>
+    typeof s["solution"] === "string" && solutionBySlug(s["solution"]) ? { solution: s["solution"] } : {},
   head: () =>
     seo({
       title: "Get Started with 3BI — Free AI Consult | Durant, OK",
@@ -48,6 +53,7 @@ function Choice({ options, value, onPick, multi }: { options: string[]; value: s
 }
 
 function GetStarted() {
+  const { solution } = Route.useSearch();
   const [step, setStep] = useState(0);
   const [f, setF] = useState<Form>(empty);
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -56,8 +62,12 @@ function GetStarted() {
   const [hp, setHp] = useState("");
 
   useEffect(() => {
-    try { const s = localStorage.getItem(KEY); if (s) setF({ ...empty, ...JSON.parse(s) }); } catch { /* ignore */ }
-  }, []);
+    let saved: Form = empty;
+    try { const s = localStorage.getItem(KEY); if (s) saved = { ...empty, ...JSON.parse(s) }; } catch { /* ignore */ }
+    const pick = solution ? solutionBySlug(solution) : undefined;
+    const tag = pick ? `${pick.name} (tool)` : "";
+    setF(tag && !saved.interests.includes(tag) ? { ...saved, interests: [...saved.interests, tag] } : saved);
+  }, [solution]);
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(f)); } catch { /* ignore */ } }, [f]);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));

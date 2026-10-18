@@ -88,7 +88,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface/20">
+      <section id="helper" className="scroll-mt-20 border-y border-border bg-surface/20">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1fr_1.3fr] md:py-20">
           <div>
             <p className="eyebrow">Not sure where to start?</p>
