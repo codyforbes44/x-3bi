@@ -21,7 +21,7 @@ export const Route = createFileRoute("/solutions")({
 function SolutionsPage() {
   return (
     <>
-      <PageHero eyebrow="Solutions" title={<h1 className={heroTitle}>Seven AI tools. One local team behind them.</h1>}>
+      <PageHero eyebrow="Solutions" title={<h1 className={heroTitle}>3BI solutions: seven AI tools, one local team behind them.</h1>}>
         Every 3BI tool works on its own and works even better together. Try any of them, and if you'd like a hand, our Durant team will set it up with you.
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-14">

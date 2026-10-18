@@ -17,7 +17,7 @@ export const Route = createFileRoute("/services/")({
 function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Services" title={<h1 className={heroTitle}>Hands-on help, from first steps to full builds.</h1>}>
+      <PageHero eyebrow="Services" title={<h1 className={heroTitle}>3BI services: hands-on help, from first steps to full builds.</h1>}>
         Whether you just want to learn the basics or need something built from scratch, we'll meet you where you are.
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-14">
