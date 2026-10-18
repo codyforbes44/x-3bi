@@ -19,7 +19,6 @@ export const Route = createFileRoute("/terms")({
       { property: "og:url", content: "https://3bi.io/terms" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://3bi.io/og-home.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: "https://3bi.io/og-home.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
