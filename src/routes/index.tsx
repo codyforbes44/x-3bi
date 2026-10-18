@@ -41,7 +41,8 @@ function Index() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-border">
-        <div className="grid-bg pointer-events-none absolute inset-0 opacity-70" />
+        <div aria-hidden="true" className="grid-bg-animated pointer-events-none absolute inset-0 opacity-80" />
+        <div aria-hidden="true" className="grid-sweep pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full blur-3xl" style={{ background: "radial-gradient(circle, color-mix(in oklab, var(--primary) 26%, transparent), transparent 65%)" }} />
         <div className="relative mx-auto max-w-6xl px-5 py-16 md:py-28">
           <p className="eyebrow">Durant, OK · Local AI resources</p>
