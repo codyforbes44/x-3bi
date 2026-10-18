@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Link2, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, Link2, Sparkles, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { solutions, solutionBySlug } from "@/lib/solutions";
 import { services } from "@/lib/services";
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/solutions")({
   head: () =>
     seo({
       title: "AI Solutions from 3BI in Durant, OK — BookMe, SixVox, Voice & more",
-      description: "Seven AI tools built by 3BI in Durant, OK — BookMe, Browser, Office, OS, PlanIt, SixVox, and Voice. They work together, and we'll set them up with you.",
+      description: "Seven AI tools from 3BI in Durant, OK — including Browser, which builds a website from one sentence. BookMe, Office, OS, PlanIt, SixVox, Voice too.",
       path: "/solutions",
       image: { path: "/og-home.jpg", alt: "3BI — Your local AI team in Durant, OK" },
     }),
@@ -38,6 +38,7 @@ function SolutionsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-xl font-semibold">{s.name}</h2>
                       {s.starter ? <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-xs text-primary"><Sparkles className="size-3" /> Start here</span> : null}
+                      {s.highlight ? <span className="inline-flex items-center gap-1 rounded-full border border-primary/50 bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary"><Wand2 className="size-3" /> {s.highlight}</span> : null}
                     </div>
                     <p className="font-mono text-xs text-muted-foreground">{s.url.replace("https://", "")}</p>
                   </div>
@@ -47,6 +48,12 @@ function SolutionsPage() {
                 <ul className="mt-3 space-y-1.5">
                   {s.bullets.map((b) => <li key={b} className="flex gap-2 text-sm text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{b}</li>)}
                 </ul>
+                {s.highlight ? (
+                  <div className="mt-4 rounded-lg border border-primary/30 bg-primary/5 p-3">
+                    <p className="font-mono text-xs text-primary">CREATE MODE</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Flip to Create → describe the site in one sentence → watch it build in about 30 seconds.</p>
+                  </div>
+                ) : null}
                 <p className="mt-4 text-sm text-muted-foreground"><span className="text-foreground">Great for:</span> {s.forWho}</p>
                 {pair ? <p className="mt-2 flex gap-2 text-sm text-muted-foreground"><Link2 className="mt-0.5 size-4 shrink-0 text-primary" /><span><span className="text-foreground">Works with {pair.name}:</span> {s.pairNote}</span></p> : null}
                 {svc ? <p className="mt-2 text-sm text-muted-foreground">Want it done for you? See <Link to="/services/$slug" params={{ slug: svc.slug }} className="text-primary underline-offset-4 hover:underline">{svc.title}</Link>.</p> : null}

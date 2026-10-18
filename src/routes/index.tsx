@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, MapPin, HeartHandshake, KeyRound, Smile } fro
 import { Button } from "@/components/ui/button";
 import { solutions, osLifestyle } from "@/lib/solutions";
 import { SolutionImage } from "@/components/site/solution-image";
+import { BrowserCreateDemo } from "@/components/site/browser-create-demo";
 import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
@@ -92,6 +93,26 @@ function Index() {
             <span className="text-lg font-semibold">Compare all {solutions.length} tools →</span>
             <span className="mt-1.5 text-sm text-muted-foreground">See who each one is for and how they work together.</span>
           </Link>
+        </div>
+      </section>
+
+      <section className="border-t border-border">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
+          <div>
+            <p className="eyebrow">Browser · Create mode</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Type one sentence. Get a whole website.</h2>
+            <p className="mt-3 text-muted-foreground">Flip Browser's address bar to Create, say what you want, and watch it build a full, good-looking site right in the tab — in about 30 seconds.</p>
+            <ol className="mt-6 grid gap-3 sm:grid-cols-3">
+              {[["1", "Flip to Create"], ["2", "Describe it"], ["3", "Watch it build"]].map(([n, t]) => (
+                <li key={n} className="panel p-3 text-sm"><span className="font-mono text-xs text-primary">0{n}</span><p className="mt-1 font-medium">{t}</p></li>
+              ))}
+            </ol>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg"><a href="https://browser.3bi.io" target="_blank" rel="noopener">Try it in Browser <ArrowUpRight className="size-4" /></a></Button>
+              <Button asChild size="lg" variant="outline"><Link to="/services/$slug" params={{ slug: "websites" }}>Want us to finish it for you?</Link></Button>
+            </div>
+          </div>
+          <BrowserCreateDemo />
         </div>
       </section>
 

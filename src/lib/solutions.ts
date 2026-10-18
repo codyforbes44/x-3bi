@@ -24,6 +24,7 @@ export type Solution = {
   service: string;
   starter?: boolean;
   priceNote?: string;
+  highlight?: string;
   image?: string;
   imageAlt?: string;
 };
@@ -51,12 +52,13 @@ export const solutions: Solution[] = [
     image: browserImg.url,
     imageAlt: "Browser by 3BI: the AI-first browser that thinks with you, over a glowing browser window",
     icon: Globe2,
-    tagline: "Get answers from the web in minutes, not hours.",
+    tagline: "Search the web, or build a website from one sentence.",
     forWho: "Shops, offices, and nonprofits doing lots of online research.",
-    bullets: ["Ask a question in plain English", "Get short summaries of long pages", "Compare options side by side"],
+    bullets: ["Create mode: type one sentence, get a whole website in about 30 seconds", "Ask a question in plain English", "Get short summaries of long pages"],
     pairsWith: "office",
     pairNote: "Send what you find straight into Office to write it up.",
-    service: "ai-setup",
+    service: "websites",
+    highlight: "Unique: builds a website from one prompt",
   },
   {
     slug: "office",
