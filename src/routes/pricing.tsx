@@ -1,169 +1,77 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
+import { ArrowUpRight, Check, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { seo } from "@/lib/seo";
+import { CtaBand, PageHero } from "@/components/site/lead-bits";
+import { FaqList, faqJsonLd, type Faq } from "@/components/site/faq";
+
+const faqs: Faq[] = [
+  { q: "Is the first chat really free?", a: "Yes. 30 minutes, no strings. You'll walk away with ideas either way." },
+  { q: "Will I know the price before you start?", a: "Always. You get a written plan with a fixed price or a clear range before any work begins." },
+  { q: "Do you offer payment plans?", a: "For larger projects we split payments into milestones, so you pay as things get done." },
+  { q: "What about Voice pricing?", a: "Our AI receptionist has its own site with its own pricing at voice.3bi.io." },
+];
 
 export const Route = createFileRoute("/pricing")({
   component: PricingPage,
   head: () => ({
-    meta: [
-      { title: "Pricing — Transparent Engineering Rates | Ʒʙɪ" },
-      {
-        name: "description",
-        content:
-          "3BI pricing: Voice AI per connected minute, managed setup, website packages, hourly custom engineering, security inspections, and social retainers.",
-      },
-      { property: "og:title", content: "Pricing | Ʒʙɪ (3BI)" },
-      {
-        property: "og:description",
-        content:
-          "Transparent rate bands for Voice AI, web, custom apps, automation, security, and social.",
-      },
-      { property: "og:url", content: "https://3bi.io/pricing" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://3bi.io/pricing" }],
+    ...seo({
+      title: "Pricing — Simple, Upfront Rates | 3BI Durant, OK",
+      description: "Clear pricing for AI setup & training, websites, custom apps, automation, security checkups, and social marketing from 3BI. First chat is free.",
+      path: "/pricing",
+    }),
+    scripts: [faqJsonLd(faqs)],
   }),
 });
 
 const tiers = [
-  {
-    name: "Voice AI — Platform",
-    price: "$0.18 – $0.32",
-    unit: "per connected minute",
-    body: "Usage-based voice agent runtime. The band depends on call volume, voice model, and integration depth. Twilio carrier charges are billed through at cost.",
-    points: [
-      "Neural voice runtime + telephony orchestration",
-      "Transcripts, recordings, and call outcomes",
-      "Volume tiers reviewed quarterly",
-    ],
-  },
-  {
-    name: "Voice AI — Managed Setup",
-    price: "$2,500 – $6,000",
-    unit: "one-time build",
-    body: "Design and deployment of a production voice agent: flows, persona, routing, and integrations. Optional managed care from $500/month.",
-    points: [
-      "Number provisioning and routing configuration",
-      "Persona, script guardrails, transfer logic",
-      "CRM / calendar integration and go-live support",
-    ],
-    featured: true,
-  },
-  {
-    name: "Websites",
-    price: "$4,500 – $18,000",
-    unit: "per project",
-    body: "Marketing sites and content platforms. The range spans a focused brochure build through a multi-template, CMS-backed platform.",
-    points: [
-      "Design system and component library",
-      "Performance, accessibility, and SEO baseline",
-      "Analytics, forms, and deployment pipeline",
-    ],
-  },
-  {
-    name: "Custom Apps & Automation",
-    price: "$165",
-    unit: "per hour",
-    body: "Custom application and agentic workflow engineering, billed hourly against an agreed estimate, or fixed-bid once the scope is blueprinted.",
-    points: [
-      "Estimates before work, checkpoints during",
-      "Fixed-bid option on well-defined scopes",
-      "Documentation and handover included",
-    ],
-  },
-  {
-    name: "Security Inspections",
-    price: "From $1,800",
-    unit: "per inspection",
-    body: "External surface, configuration, secrets posture, and dependency review with a prioritized remediation plan.",
-    points: [
-      "Written findings with severity ranking",
-      "Remediation plan and effort estimate",
-      "Optional re-test after fixes",
-    ],
-  },
-  {
-    name: "Social Marketing",
-    price: "$1,500 – $4,500",
-    unit: "per month",
-    body: "Retained content strategy and production for technical brands. Scope set by channel count and output volume.",
-    points: [
-      "Positioning and content pillars",
-      "Production calendar and scheduling",
-      "Monthly performance review",
-    ],
-  },
+  { name: "AI Setup & Training", price: "$165", unit: "per hour", body: "Get set up and comfortable with AI. Most folks need 2–6 hours.", points: ["In person around Durant or online", "Tools set up on your accounts", "Cheat sheets to keep"], featured: true },
+  { name: "Websites", price: "$4,500 – $18,000", unit: "per project", body: "From a sharp one-pager to a full site with booking and content tools.", points: ["Mobile-first design", "Google-friendly setup", "Training to update it yourself"] },
+  { name: "Custom Apps & Automation", price: "$165", unit: "per hour", body: "Billed against a written plan with a cap, so there are no surprises.", points: ["Weekly progress you can see", "You own the code & accounts", "Handover docs"] },
+  { name: "Security Checkup", price: "From $1,800", unit: "per checkup", body: "A practical review with a ranked, plain-English fix list.", points: ["Accounts & logins review", "Website & software check", "Walk-through call"] },
+  { name: "Social Marketing", price: "$1,500 – $4,500", unit: "per month", body: "Planning, posts, and scheduling handled for you.", points: ["Monthly content plan", "Posts & short videos", "Simple monthly report"] },
 ];
 
 function PricingPage() {
   return (
     <>
-      <section className="relative border-b border-border">
-        <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
-        <div className="relative mx-auto max-w-6xl px-5 py-20">
-          <p className="eyebrow">Pricing</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold md:text-5xl">
-            Published ranges. Written scopes. No discovery-call pricing games.
-          </h1>
-          <p className="mt-5 max-w-2xl text-muted-foreground">
-            These are the bands real engagements land in. Your quote is fixed in writing
-            after the blueprint step, and third-party costs such as carrier and cloud
-            usage are billed through at cost.
-          </p>
+      <PageHero eyebrow="Pricing" title="Straightforward pricing. No surprises.">
+        Here's what things typically cost. Every project starts with a free chat and a written plan, so you'll know the number before we start.
+      </PageHero>
+      <section className="mx-auto max-w-6xl px-5 py-14">
+        <div className="panel mb-6 flex items-start gap-3 p-5">
+          <Gift className="mt-0.5 size-5 shrink-0 text-primary" />
+          <p className="text-sm"><span className="font-semibold">First 30-minute chat is free.</span> <span className="text-muted-foreground">Bring your questions — we'll give you honest answers, even if that's "you don't need us."</span></p>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-16">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {tiers.map((t) => (
-            <article
-              key={t.name}
-              className={`panel flex flex-col p-7 ${t.featured ? "glow-ring border-primary/50" : ""}`}
-            >
-              <h2 className="text-sm font-semibold tracking-wide text-primary">
-                {t.name}
-              </h2>
-              <p className="mt-4 font-display text-3xl font-bold">{t.price}</p>
-              <p className="mt-1 font-mono text-xs text-muted-foreground">{t.unit}</p>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                {t.body}
-              </p>
-              <ul className="mt-5 space-y-2.5">
-                {t.points.map((p) => (
-                  <li key={p} className="flex gap-2.5 text-sm text-muted-foreground">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                    <span>{p}</span>
-                  </li>
-                ))}
+            <div key={t.name} className={`panel flex flex-col p-6 ${t.featured ? "glow-ring border-primary/60" : ""}`}>
+              {t.featured ? <span className="eyebrow">Most popular to start</span> : null}
+              <h2 className="mt-1 text-lg font-semibold">{t.name}</h2>
+              <p className="mt-3 font-display text-3xl font-bold">{t.price}</p>
+              <p className="font-mono text-xs text-muted-foreground">{t.unit}</p>
+              <p className="mt-3 text-sm text-muted-foreground">{t.body}</p>
+              <ul className="mt-4 space-y-2">
+                {t.points.map((p) => <li key={p} className="flex gap-2 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{p}</li>)}
               </ul>
-              <div className="mt-7">
-                <Button asChild variant={t.featured ? "default" : "outline"} size="sm">
-                  <Link to="/contact">Get a quote</Link>
-                </Button>
-              </div>
-            </article>
+              <div className="mt-6 flex-1" />
+              <Button asChild variant={t.featured ? "default" : "outline"}><Link to="/get-started">Get started</Link></Button>
+            </div>
           ))}
-        </div>
-
-        <div className="panel mt-12 p-8">
-          <h2 className="text-xl font-semibold">What affects a quote</h2>
-          <div className="mt-5 grid gap-6 text-sm text-muted-foreground md:grid-cols-3">
-            <p>
-              <span className="text-foreground">Integration surface.</span> Every system
-              the work must read from or write into adds scope and testing.
-            </p>
-            <p>
-              <span className="text-foreground">Compliance requirements.</span> Regulated
-              data, recording rules, and audit needs change the architecture.
-            </p>
-            <p>
-              <span className="text-foreground">Ownership model.</span> Deploying into
-              your accounts and infrastructure is standard and priced as such.
-            </p>
+          <div className="panel flex flex-col p-6">
+            <h2 className="text-lg font-semibold">Voice (AI receptionist)</h2>
+            <p className="mt-3 text-sm text-muted-foreground">Voice has its own home with plans and pricing.</p>
+            <div className="mt-6 flex-1" />
+            <Button asChild variant="outline"><a href="https://voice.3bi.io" target="_blank" rel="noopener">Visit voice.3bi.io <ArrowUpRight className="size-4" /></a></Button>
           </div>
         </div>
+        <p className="mt-6 text-xs text-muted-foreground">Prices are typical ranges; your written plan sets the final number. Third-party software fees are passed through at cost.</p>
       </section>
+      <section className="mx-auto max-w-3xl px-5 pb-4">
+        <h2 className="text-2xl font-bold">Pricing questions</h2>
+        <div className="mt-5"><FaqList items={faqs} /></div>
+      </section>
+      <CtaBand />
     </>
   );
 }

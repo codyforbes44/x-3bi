@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+- Site content (solutions, services, projects, contact details) lives in data modules under `src/lib/`; pages and nav render from them so one edit updates everywhere.
+- All visitor forms post to `/api/public/lead`, which validates with the shared schema in `src/lib/lead.ts` and emails via Resend (connector gateway) in `src/lib/email.server.ts`; one endpoint keeps spam checks and delivery consistent.
+- Per-page SEO uses the `seo()` helper in `src/lib/seo.ts`; keeps titles, OG tags, and canonicals uniform.
+- Solutions are external subdomains linked out, not routes on this site; each product owns its own site.

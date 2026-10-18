@@ -38,7 +38,7 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.16 0.026 244);
+  --background: oklch(0.15 0.03 240);
   --foreground: oklch(0.96 0.005 240);
   --surface: oklch(0.21 0.028 244);
   --surface-2: oklch(0.25 0.03 244);
@@ -74,7 +74,7 @@
   }
 
   body {
-    background-color: #010c14;
+    background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -116,7 +116,7 @@
     linear-gradient(
       160deg,
       color-mix(in oklab, var(--surface) 80%, transparent),
-      color-mix(in oklab, #010c14 70%, transparent)
+      color-mix(in oklab, var(--background) 70%, transparent)
     );
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);

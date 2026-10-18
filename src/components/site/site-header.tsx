@@ -1,78 +1,158 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, MessageSquare, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { solutions } from "@/lib/solutions";
+import { services } from "@/lib/services";
+import { PHONE_DISPLAY, PHONE_SMS, PHONE_TEL } from "@/lib/contact";
 
-const nav = [
-  { to: "/services", label: "Services" },
-  { to: "/voice-ai", label: "Voice AI" },
+const plain = [
+  { to: "/projects", label: "Projects" },
   { to: "/pricing", label: "Pricing" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
-];
+] as const;
+
+function Logo({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link to="/" className="flex items-center gap-2.5" onClick={onClick} aria-label="3BI home">
+      <span className="glow-ring grid size-8 place-items-center rounded-md bg-surface font-display text-sm font-bold text-primary">3</span>
+      <span className="font-display text-base font-semibold tracking-tight">Ʒʙɪ</span>
+    </Link>
+  );
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-[#010c14]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
+        Skip to content
+      </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="glow-ring grid size-8 place-items-center rounded-md bg-surface font-display text-sm font-bold text-primary">
-            3
-          </span>
-          <span className="font-display text-base font-semibold tracking-tight">
-            Ʒʙɪ
-          </span>
-        </Link>
+        <Logo />
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {nav.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              activeProps={{ className: "text-foreground" }}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden md:block">
-          <Button asChild size="sm">
-            <Link to="/contact">Book a consult</Link>
-          </Button>
-        </div>
-
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="grid size-11 place-items-center rounded-md border border-border md:hidden"
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
-      </div>
-
-      {open ? (
-        <div className="border-t border-border bg-[#010c14] md:hidden">
-          <nav className="mx-auto flex max-w-6xl flex-col px-5 py-2">
-            {nav.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                className="border-b border-border/50 py-3.5 text-sm text-muted-foreground last:border-0"
-                activeProps={{ className: "text-foreground" }}
-              >
-                {item.label}
-              </Link>
+        <NavigationMenu className="hidden lg:flex">
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger className="bg-transparent">Solutions</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[560px] grid-cols-2 gap-1 p-3">
+                  {solutions.map((s) => (
+                    <li key={s.slug}>
+                      <a href={s.url} target="_blank" rel="noopener" className="flex gap-3 rounded-md p-3 transition-colors hover:bg-surface">
+                        <s.icon className="mt-0.5 size-4 shrink-0 text-primary" />
+                        <span>
+                          <span className="flex items-center gap-1 text-sm font-medium">{s.name}<ArrowUpRight className="size-3 text-muted-foreground" /></span>
+                          <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{s.tagline}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                  <li className="col-span-2 border-t border-border pt-2">
+                    <Link to="/solutions" className="block rounded-md p-2 text-sm text-primary hover:bg-surface">See all solutions →</Link>
+                  </li>
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger className="bg-transparent">Services</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[560px] grid-cols-2 gap-1 p-3">
+                  {services.map((s) => (
+                    <li key={s.slug}>
+                      <Link to="/services/$slug" params={{ slug: s.slug }} className="flex gap-3 rounded-md p-3 transition-colors hover:bg-surface">
+                        <s.icon className="mt-0.5 size-4 shrink-0 text-primary" />
+                        <span>
+                          <span className="block text-sm font-medium">{s.title}</span>
+                          <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{s.short}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                  <li className="col-span-2 border-t border-border pt-2">
+                    <Link to="/services" className="block rounded-md p-2 text-sm text-primary hover:bg-surface">See all services →</Link>
+                  </li>
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            {plain.map((item) => (
+              <NavigationMenuItem key={item.to}>
+                <Link to={item.to} className="px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: "text-foreground" }}>
+                  {item.label}
+                </Link>
+              </NavigationMenuItem>
             ))}
-          </nav>
+          </NavigationMenuList>
+        </NavigationMenu>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <a href={PHONE_TEL} className="text-sm text-muted-foreground hover:text-foreground">{PHONE_DISPLAY}</a>
+          <Button asChild size="sm"><Link to="/get-started">Get started</Link></Button>
         </div>
-      ) : null}
+
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <button type="button" aria-label="Open menu" className="grid size-11 place-items-center rounded-md border border-border lg:hidden">
+              <Menu className="size-5" />
+            </button>
+          </SheetTrigger>
+          <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-sm">
+            <SheetTitle className="sr-only">Menu</SheetTitle>
+            <div className="flex h-16 items-center border-b border-border px-5"><Logo onClick={close} /></div>
+            <nav className="flex-1 overflow-y-auto px-5 py-2">
+              <Accordion type="multiple">
+                <AccordionItem value="solutions">
+                  <AccordionTrigger className="py-4 text-base">Solutions</AccordionTrigger>
+                  <AccordionContent>
+                    {solutions.map((s) => (
+                      <a key={s.slug} href={s.url} target="_blank" rel="noopener" className="flex min-h-11 items-center gap-3 text-sm text-muted-foreground">
+                        <s.icon className="size-4 text-primary" /> {s.name}
+                        <ArrowUpRight className="size-3" />
+                      </a>
+                    ))}
+                    <Link to="/solutions" onClick={close} className="flex min-h-11 items-center text-sm text-primary">All solutions →</Link>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="services">
+                  <AccordionTrigger className="py-4 text-base">Services</AccordionTrigger>
+                  <AccordionContent>
+                    {services.map((s) => (
+                      <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} onClick={close} className="flex min-h-11 items-center gap-3 text-sm text-muted-foreground">
+                        <s.icon className="size-4 text-primary" /> {s.title}
+                      </Link>
+                    ))}
+                    <Link to="/services" onClick={close} className="flex min-h-11 items-center text-sm text-primary">All services →</Link>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+              {plain.map((item) => (
+                <Link key={item.to} to={item.to} onClick={close} className="flex min-h-14 items-center border-b border-border text-base" activeProps={{ className: "text-primary" }}>
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="grid gap-2 border-t border-border p-4">
+              <Button asChild size="lg"><Link to="/get-started" onClick={close}>Get started — it's free to chat</Link></Button>
+              <div className="grid grid-cols-2 gap-2">
+                <Button asChild variant="outline" size="lg"><a href={PHONE_TEL}><Phone className="size-4" /> Call</a></Button>
+                <Button asChild variant="outline" size="lg"><a href={PHONE_SMS}><MessageSquare className="size-4" /> Text</a></Button>
+              </div>
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
     </header>
   );
 }
