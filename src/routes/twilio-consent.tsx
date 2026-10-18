@@ -73,7 +73,7 @@ function ConsentPage() {
       <h2>Contact</h2>
       <p>
         Ʒʙɪ (3BI) · <a href="mailto:support@3bi.io">support@3bi.io</a> ·{" "}
-        <a href="tel:+18888841091">1-888-884-1091</a>
+        <a href="tel:+15802384777">580-238-4777</a>
       </p>
     </LegalPage>
   );
