@@ -68,6 +68,7 @@ function GetStarted() {
       if (!json.ok) throw new Error(json.error);
       localStorage.removeItem(KEY);
       setSent(true);
+      window.scrollTo({ top: 0 });
     } catch (e) {
       setErr(e instanceof Error && e.message ? e.message : "Something went wrong. Give us a call instead?");
     } finally { setSending(false); }
