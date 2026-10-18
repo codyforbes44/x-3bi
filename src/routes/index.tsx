@@ -10,6 +10,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
 import { seo } from "@/lib/seo";
 import { CtaBand } from "@/components/site/lead-bits";
 import { StartHelper } from "@/components/site/start-helper";
+import { ProjectAdvisor } from "@/components/site/project-advisor";
 import { FaqList, faqJsonLd, type Faq } from "@/components/site/faq";
 
 const faqs: Faq[] = [
@@ -136,6 +137,17 @@ function Index() {
             <p className="mt-3 text-muted-foreground">We'll point you to the tool or service that fits. Takes about 20 seconds.</p>
           </div>
           <StartHelper />
+        </div>
+      </section>
+
+      <section id="advisor" className="scroll-mt-20 border-b border-border">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1fr_1.3fr] md:py-20">
+          <div>
+            <p className="eyebrow">AI project advisor</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Tell us what you need, in your own words</h2>
+            <p className="mt-3 text-muted-foreground">Describe your business or the problem you're trying to fix. Our AI suggests the 3BI services and tools that fit, plus a simple next step.</p>
+          </div>
+          <ProjectAdvisor />
         </div>
       </section>
 
