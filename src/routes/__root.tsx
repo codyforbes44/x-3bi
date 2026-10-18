@@ -82,11 +82,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "google-site-verification", content: "tgnrME_7FbRdYHDaBcaLXon1h1034SQVIt7vTR3qmzE" },
       { title: "Ʒʙɪ (3BI) | Local AI Help in Durant, OK" },
-      // Fallbacks only — every route overrides these with its own values.
+      // Fallback description only — social title/description/image come from each route's seo().
       { name: "description", content: "Friendly, local AI help from 3BI in Durant, Oklahoma." },
-      { property: "og:title", content: "Ʒʙɪ (3BI) | Local AI Help in Durant, OK" },
-      { property: "og:description", content: "Friendly, local AI help from 3BI in Durant, Oklahoma." },
-      { property: "og:image", content: "https://3bi.io/og-home.jpg" },
       { property: "og:site_name", content: "Ʒʙɪ (3BI)" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
