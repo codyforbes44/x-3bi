@@ -53,6 +53,7 @@ function Choice({ options, value, onPick, multi }: { options: string[]; value: s
 }
 
 function GetStarted() {
+  const { solution } = Route.useSearch();
   const [step, setStep] = useState(0);
   const [f, setF] = useState<Form>(empty);
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -61,8 +62,12 @@ function GetStarted() {
   const [hp, setHp] = useState("");
 
   useEffect(() => {
-    try { const s = localStorage.getItem(KEY); if (s) setF({ ...empty, ...JSON.parse(s) }); } catch { /* ignore */ }
-  }, []);
+    let saved: Form = empty;
+    try { const s = localStorage.getItem(KEY); if (s) saved = { ...empty, ...JSON.parse(s) }; } catch { /* ignore */ }
+    const pick = solution ? solutionBySlug(solution) : undefined;
+    const tag = pick ? `${pick.name} (tool)` : "";
+    setF(tag && !saved.interests.includes(tag) ? { ...saved, interests: [...saved.interests, tag] } : saved);
+  }, [solution]);
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(f)); } catch { /* ignore */ } }, [f]);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
