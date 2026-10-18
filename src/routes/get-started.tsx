@@ -16,7 +16,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/get-started")({
   component: GetStarted,
   validateSearch: (s: Record<string, unknown>): { solution?: string } =>
-    typeof s.solution === "string" && solutionBySlug(s.solution) ? { solution: s.solution } : {},
+    typeof s["solution"] === "string" && solutionBySlug(s["solution"]) ? { solution: s["solution"] } : {},
   head: () =>
     seo({
       title: "Get Started with 3BI — Free AI Consult | Durant, OK",
