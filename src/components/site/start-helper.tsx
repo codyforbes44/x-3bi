@@ -9,7 +9,7 @@ import { submitLead } from "@/lib/lead";
 import { Honeypot } from "./lead-bits";
 
 const goals = [
-  { id: "calls", label: "Stop missing calls & bookings", solutions: ["voice", "bookme"], service: "automation" },
+  { id: "calls", label: "Stop missing calls & bookings", solutions: ["sixvox", "voice", "bookme"], service: "automation" },
   { id: "time", label: "Save time on busywork", solutions: ["office", "planit"], service: "automation" },
   { id: "online", label: "Get found online", solutions: ["bookme"], service: "websites" },
   { id: "learn", label: "Just learn what AI can do", solutions: ["browser", "office"], service: "ai-setup" },

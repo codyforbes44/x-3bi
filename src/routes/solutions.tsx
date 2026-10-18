@@ -10,8 +10,8 @@ export const Route = createFileRoute("/solutions")({
   component: SolutionsPage,
   head: () =>
     seo({
-      title: "AI Solutions from 3BI in Durant, OK — BookMe, Voice & more",
-      description: "Six AI tools built by 3BI in Durant, OK — BookMe, Browser, Office, OS, PlanIt, and Voice. They work together, and we'll set them up with you.",
+      title: "AI Solutions from 3BI in Durant, OK — BookMe, SixVox, Voice & more",
+      description: "Seven AI tools built by 3BI in Durant, OK — BookMe, Browser, Office, OS, PlanIt, SixVox, and Voice. They work together, and we'll set them up with you.",
       path: "/solutions",
     }),
 });
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/solutions")({
 function SolutionsPage() {
   return (
     <>
-      <PageHero eyebrow="Solutions" title="Six AI tools. One local team behind them.">
+      <PageHero eyebrow="Solutions" title="Seven AI tools. One local team behind them.">
         Every 3BI tool works on its own and works even better together. Try any of them, and if you'd like a hand, our Durant team will set it up with you.
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-14">
@@ -39,6 +39,7 @@ function SolutionsPage() {
                     <p className="font-mono text-xs text-muted-foreground">{s.url.replace("https://", "")}</p>
                   </div>
                 </div>
+                {s.priceNote ? <p className="mt-3 inline-block rounded-md bg-surface px-2 py-1 font-mono text-xs text-primary">{s.priceNote}</p> : null}
                 <p className="mt-4 font-medium leading-relaxed">{s.tagline}</p>
                 <ul className="mt-3 space-y-1.5">
                   {s.bullets.map((b) => <li key={b} className="flex gap-2 text-sm text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{b}</li>)}

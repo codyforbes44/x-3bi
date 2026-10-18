@@ -60,7 +60,7 @@ export function SiteHeader() {
                       </a>
                     </li>
                   ))}
-                  <li className="col-span-2 border-t border-border pt-2">
+                  <li className={`${solutions.length % 2 ? "" : "col-span-2 "}border-t border-border pt-2`}>
                     <Link to="/solutions" className="block rounded-md p-2 text-sm text-primary hover:bg-surface">See all solutions →</Link>
                   </li>
                 </ul>
