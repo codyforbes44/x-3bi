@@ -32,9 +32,9 @@ export const solutions: Solution[] = [
   {
     slug: "bookme",
     name: "BookMe",
-    url: "https://bookme.3bi.io",
+    url: "https://bookme.bet",
     image: bookmeImg.url,
-    imageAlt: "BookMe booking calendar with a time picked and marked Booked",
+    imageAlt: "BookMe: booking automation for professionals, with a calendar and a time marked Booked",
     icon: CalendarCheck,
     tagline: "Customers book themselves online. No more phone tag.",
     forWho: "Salons, clinics, contractors, and anyone who runs on appointments.",
