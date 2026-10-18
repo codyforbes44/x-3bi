@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { seo } from "@/lib/seo";
 import { SERVICE_AREA } from "@/lib/contact";
-import { CtaBand, PageHero } from "@/components/site/lead-bits";
+import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
@@ -26,7 +26,7 @@ const principles = [
 function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About" title="About 3BI: AI help from your neighbors in Durant.">
+      <PageHero eyebrow="About" title={<h1 className={heroTitle}>About 3BI: AI help from your neighbors in Durant.</h1>}>
         3BI started with a simple idea: AI is powerful, but most people don't have time to figure it out alone. So we do the figuring — then set it up and show you how it works.
       </PageHero>
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-2">

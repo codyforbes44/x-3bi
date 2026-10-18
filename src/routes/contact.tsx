@@ -9,7 +9,7 @@ import { interestOptions } from "@/lib/services";
 import { submitLead } from "@/lib/lead";
 import { CITY, EMAIL, PHONE_DISPLAY, PHONE_SMS, PHONE_TEL } from "@/lib/contact";
 import { seo } from "@/lib/seo";
-import { Honeypot, PageHero } from "@/components/site/lead-bits";
+import { Honeypot, PageHero, heroTitle } from "@/components/site/lead-bits";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -48,7 +48,7 @@ function ContactPage() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title="Contact 3BI: let's talk.">
+      <PageHero eyebrow="Contact" title={<h1 className={heroTitle}>Contact 3BI: let's talk.</h1>}>
         Quick question or big idea — send it over. A real person replies within one business day (usually sooner). Want the full walkthrough?{" "}
         <Link to="/get-started" className="text-primary underline underline-offset-4">Try our 2-minute get-started form</Link>.
       </PageHero>

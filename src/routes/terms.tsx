@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalPage } from "@/components/site/legal-page";
+import { LegalPage, legalTitle } from "@/components/site/legal-page";
 
 export const Route = createFileRoute("/terms")({
   component: TermsPage,
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/terms")({
 
 function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="Effective September 2026">
+    <LegalPage title={<h1 className={legalTitle}>Terms of Service</h1>} updated="Effective September 2026">
       <h2>Use of this site</h2>
       <p>
         This site is provided for informational purposes. Content, pricing ranges, and

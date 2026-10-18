@@ -5,7 +5,7 @@ import { solutions, solutionBySlug } from "@/lib/solutions";
 import { services } from "@/lib/services";
 import { seo } from "@/lib/seo";
 import { SolutionImage } from "@/components/site/solution-image";
-import { CtaBand, PageHero } from "@/components/site/lead-bits";
+import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 
 export const Route = createFileRoute("/solutions")({
   component: SolutionsPage,
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/solutions")({
 function SolutionsPage() {
   return (
     <>
-      <PageHero eyebrow="Solutions" title="Seven AI tools. One local team behind them.">
+      <PageHero eyebrow="Solutions" title={<h1 className={heroTitle}>3BI solutions: seven AI tools, one local team behind them.</h1>}>
         Every 3BI tool works on its own and works even better together. Try any of them, and if you'd like a hand, our Durant team will set it up with you.
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-14">

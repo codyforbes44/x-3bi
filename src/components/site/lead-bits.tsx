@@ -18,13 +18,15 @@ export function Honeypot() {
   );
 }
 
+export const heroTitle = "mt-4 max-w-3xl text-3xl leading-tight font-bold md:text-5xl";
+
 export function PageHero({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
   return (
     <section className="relative border-b border-border">
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
       <div className="relative mx-auto max-w-6xl px-5 py-14 md:py-20">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl text-3xl leading-tight font-bold md:text-5xl">{title}</h1>
+        {title}
         {children ? <div className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">{children}</div> : null}
       </div>
     </section>

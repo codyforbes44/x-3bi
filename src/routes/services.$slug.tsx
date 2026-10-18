@@ -5,7 +5,7 @@ import { services } from "@/lib/services";
 import { solutions } from "@/lib/solutions";
 import { SolutionImage } from "@/components/site/solution-image";
 import { seo } from "@/lib/seo";
-import { CtaBand, PageHero } from "@/components/site/lead-bits";
+import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -29,7 +29,7 @@ function ServicePage() {
 
   return (
     <>
-      <PageHero eyebrow={`Services · ${s.title}`} title={s.short}>
+      <PageHero eyebrow={`Services · ${s.title}`} title={<h1 className={heroTitle}>{s.title}: {s.short}</h1>}>
         {s.summary}
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg"><Link to="/get-started">Get started <ArrowRight className="size-4" /></Link></Button>

@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/lib/projects";
 import { seo } from "@/lib/seo";
-import { CtaBand, PageHero } from "@/components/site/lead-bits";
+import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 
 export const Route = createFileRoute("/projects")({
   component: ProjectsPage,
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/projects")({
 function ProjectsPage() {
   return (
     <>
-      <PageHero eyebrow="Projects" title="3BI projects: things we've built for real people.">
+      <PageHero eyebrow="Projects" title={<h1 className={heroTitle}>3BI projects: things we've built for real people.</h1>}>
         A growing list of customer builds. Click through and take a look around.
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-14">

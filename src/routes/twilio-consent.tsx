@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalPage } from "@/components/site/legal-page";
+import { LegalPage, legalTitle } from "@/components/site/legal-page";
 
 export const Route = createFileRoute("/twilio-consent")({
   component: ConsentPage,
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/twilio-consent")({
 
 function ConsentPage() {
   return (
-    <LegalPage title="Messaging & Voice Consent" updated="Effective September 2026">
+    <LegalPage title={<h1 className={legalTitle}>Messaging &amp; Voice Consent</h1>} updated="Effective September 2026">
       <h2>Scope</h2>
       <p>
         This policy applies to voice calls and SMS messages placed or received through
