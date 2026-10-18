@@ -23,6 +23,7 @@ import { Route as TwilioConsentRouteImport } from './routes/twilio-consent'
 import { Route as VoiceAiRouteImport } from './routes/voice-ai'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as ApiPublicAdviseRouteImport } from './routes/api/public/advise'
 import { Route as ApiPublicLeadRouteImport } from './routes/api/public/lead'
 
 const IndexRoute = IndexRouteImport.update({
@@ -95,6 +96,11 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAdviseRoute = ApiPublicAdviseRouteImport.update({
+  id: '/api/public/advise',
+  path: '/api/public/advise',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicLeadRoute = ApiPublicLeadRouteImport.update({
   id: '/api/public/lead',
   path: '/api/public/lead',
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/voice-ai': typeof VoiceAiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/api/public/advise': typeof ApiPublicAdviseRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesByTo {
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/voice-ai': typeof VoiceAiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
+  '/api/public/advise': typeof ApiPublicAdviseRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesById {
@@ -151,6 +159,7 @@ export interface FileRoutesById {
   '/voice-ai': typeof VoiceAiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/api/public/advise': typeof ApiPublicAdviseRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRouteTypes {
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/voice-ai'
     | '/services/$slug'
     | '/services/'
+    | '/api/public/advise'
     | '/api/public/lead'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/voice-ai'
     | '/services/$slug'
     | '/services'
+    | '/api/public/advise'
     | '/api/public/lead'
   id:
     | '__root__'
@@ -204,6 +215,7 @@ export interface FileRouteTypes {
     | '/voice-ai'
     | '/services/$slug'
     | '/services/'
+    | '/api/public/advise'
     | '/api/public/lead'
   fileRoutesById: FileRoutesById
 }
@@ -222,6 +234,7 @@ export interface RootRouteChildren {
   VoiceAiRoute: typeof VoiceAiRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  ApiPublicAdviseRoute: typeof ApiPublicAdviseRoute
   ApiPublicLeadRoute: typeof ApiPublicLeadRoute
 }
 
@@ -325,6 +338,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/advise': {
+      id: '/api/public/advise'
+      path: '/api/public/advise'
+      fullPath: '/api/public/advise'
+      preLoaderRoute: typeof ApiPublicAdviseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/lead': {
       id: '/api/public/lead'
       path: '/api/public/lead'
@@ -350,6 +370,7 @@ const rootRouteChildren: RootRouteChildren = {
   VoiceAiRoute: VoiceAiRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  ApiPublicAdviseRoute: ApiPublicAdviseRoute,
   ApiPublicLeadRoute: ApiPublicLeadRoute,
 }
 export const routeTree = rootRouteImport
