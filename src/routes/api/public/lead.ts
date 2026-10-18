@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { leadSchema } from "@/lib/lead";
 import { esc, INBOX, sendEmail } from "@/lib/email.server";
 
-const labels: Record<string, string> = {
+const labels: Record<"contact" | "onboarding" | "newsletter" | "helper", string> = {
   contact: "Contact form",
   onboarding: "Get started (onboarding)",
   newsletter: "AI tips signup",
