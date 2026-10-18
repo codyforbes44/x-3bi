@@ -38,7 +38,7 @@ export const Route = createFileRoute("/api/public/advise")({
       POST: async ({ request }) => {
         const parsed = input.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return Response.json({ error: "Tell us a bit more (10–1500 characters)." }, { status: 400 });
-        const apiKey = process.env.LOVABLE_API_KEY;
+        const apiKey = process.env["LOVABLE_API_KEY"];
         if (!apiKey) return Response.json({ error: "Advisor isn't configured yet." }, { status: 500 });
 
         const provider = createOpenAI({
