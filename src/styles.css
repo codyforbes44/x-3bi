@@ -173,12 +173,12 @@
     linear-gradient(to right, color-mix(in oklab, var(--primary) 45%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in oklab, var(--primary) 45%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(circle 260px, #000, transparent 70%);
-  mask-image: radial-gradient(circle 260px, #000, transparent 70%);
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  mask-image: radial-gradient(closest-side, #000, transparent);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+  -webkit-mask-size: 60% 100%;
+  mask-size: 60% 100%;
   animation: grid-drift 24s linear infinite, grid-sweep 9s ease-in-out infinite alternate;
   will-change: background-position, mask-position, opacity;
   @media (prefers-reduced-motion: reduce) { animation: none; opacity: 0.5; }
