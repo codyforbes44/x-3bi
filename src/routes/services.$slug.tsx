@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { services } from "@/lib/services";
 import { solutions } from "@/lib/solutions";
+import { SolutionImage } from "@/components/site/solution-image";
 import { seo } from "@/lib/seo";
 import { CtaBand, PageHero } from "@/components/site/lead-bits";
 
@@ -62,9 +63,9 @@ function ServicePage() {
           <h2 className="text-2xl font-bold">Tools that pair well</h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
-              <a key={r.slug} href={r.url} target="_blank" rel="noopener" className="panel flex gap-3 p-5 hover:border-primary/60">
-                <r.icon className="mt-0.5 size-5 text-primary" />
-                <span><span className="flex items-center gap-1 font-medium">{r.name} <ArrowUpRight className="size-3" /></span><span className="text-sm text-muted-foreground">{r.tagline}</span></span>
+              <a key={r.slug} href={r.url} target="_blank" rel="noopener" className="panel flex flex-col gap-3 p-3 hover:border-primary/60">
+                <SolutionImage s={r} />
+                <span className="px-2 pb-2"><span className="flex items-center gap-1 font-medium">{r.name} <ArrowUpRight className="size-3" /></span><span className="text-sm text-muted-foreground">{r.tagline}</span></span>
               </a>
             ))}
           </div>
