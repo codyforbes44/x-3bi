@@ -25,6 +25,7 @@ export const Route = createFileRoute("/")({
       title: "Ʒʙɪ (3BI) | Your Local AI Team in Durant, OK",
       description: "3BI helps Durant and Texoma businesses figure out AI: setup and training, websites, apps, automation, plus ready-to-use AI tools. Call 580-238-4777.",
       path: "/",
+      image: { path: "/og-home.jpg", alt: "3BI — Your local AI team in Durant, OK. 3bi.io · 580-238-4777" },
     }),
     scripts: [faqJsonLd(faqs)],
   }),
