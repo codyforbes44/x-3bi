@@ -144,3 +144,42 @@
     text-underline-offset: 3px;
   }
 }
+
+@keyframes grid-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 64px 64px, 64px 64px; }
+}
+
+@keyframes grid-sweep {
+  0% { -webkit-mask-position: 0% 30%; mask-position: 0% 30%; opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { -webkit-mask-position: 100% 70%; mask-position: 100% 70%; opacity: 0.55; }
+}
+
+@utility grid-bg-animated {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%);
+  animation: grid-drift 24s linear infinite;
+  will-change: background-position;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@utility grid-sweep {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--primary) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 45%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 60% 100%;
+  mask-size: 60% 100%;
+  animation: grid-drift 24s linear infinite, grid-sweep 9s ease-in-out infinite alternate;
+  will-change: background-position, mask-position, opacity;
+  @media (prefers-reduced-motion: reduce) { animation: none; opacity: 0.5; }
+}
