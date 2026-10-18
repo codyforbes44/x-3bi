@@ -100,8 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
       },
     ],
-  }),
-  scripts: [
+    scripts: [
     {
       type: "application/ld+json",
       children: JSON.stringify({
@@ -117,7 +116,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         description: "Local AI resources provider offering AI setup and training, websites, custom apps, automation, and AI products.",
       }),
     },
-  ],
+    ],
+  }),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
