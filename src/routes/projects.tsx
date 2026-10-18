@@ -18,7 +18,7 @@ export const Route = createFileRoute("/projects")({
 function ProjectsPage() {
   return (
     <>
-      <PageHero eyebrow="Projects" title="Things we've built for real people.">
+      <PageHero eyebrow="Projects" title="3BI projects: things we've built for real people.">
         A growing list of customer builds. Click through and take a look around.
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-14">
