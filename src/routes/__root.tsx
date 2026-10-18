@@ -79,11 +79,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ʒʙɪ | Modern Engineering & Cognitive Automation" },
+      { title: "Ʒʙɪ (3BI) | Local AI Help in Durant, OK" },
       {
         name: "description",
         content:
-          "3BI builds sovereign systems: Voice AI, custom applications, websites, agentic automation, and security inspections.",
+          "3BI is Durant, Oklahoma's local AI resources provider: AI setup and training, websites, apps, automation, and AI products.",
       },
       { property: "og:site_name", content: "Ʒʙɪ (3BI)" },
       { property: "og:type", content: "website" },
@@ -101,6 +101,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
   }),
+  scripts: [
+    {
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        name: "3BI",
+        alternateName: "Ʒʙɪ",
+        url: "https://3bi.io",
+        telephone: "+1-580-238-4777",
+        email: "support@3bi.io",
+        address: { "@type": "PostalAddress", addressLocality: "Durant", addressRegion: "OK", addressCountry: "US" },
+        areaServed: ["Durant, OK", "Bryan County, OK", "Texoma", "United States"],
+        description: "Local AI resources provider offering AI setup and training, websites, custom apps, automation, and AI products.",
+      }),
+    },
+  ],
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -128,7 +145,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
-        <main className="flex-1 pb-20 md:pb-0">
+        <main id="main" className="flex-1 pb-20 lg:pb-0">
           {/* Required: nested routes render here. */}
           <Outlet />
         </main>
