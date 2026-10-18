@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { solutions, solutionBySlug } from "@/lib/solutions";
 import { services } from "@/lib/services";
 import { seo } from "@/lib/seo";
+import { SolutionImage } from "@/components/site/solution-image";
 import { CtaBand, PageHero } from "@/components/site/lead-bits";
 
 export const Route = createFileRoute("/solutions")({
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/solutions")({
       title: "AI Solutions from 3BI in Durant, OK — BookMe, SixVox, Voice & more",
       description: "Seven AI tools built by 3BI in Durant, OK — BookMe, Browser, Office, OS, PlanIt, SixVox, and Voice. They work together, and we'll set them up with you.",
       path: "/solutions",
+      image: { path: "/og-home.jpg", alt: "3BI — Your local AI team in Durant, OK" },
     }),
 });
 
@@ -29,6 +31,7 @@ function SolutionsPage() {
             const svc = services.find((x) => x.slug === s.service);
             return (
               <article key={s.slug} id={s.slug} className="panel flex flex-col p-6 md:p-7">
+                <a href={s.url} target="_blank" rel="noopener" aria-label={`Open ${s.name}`} className="-mx-1 mb-5 block transition-opacity hover:opacity-90"><SolutionImage s={s} /></a>
                 <div className="flex items-start gap-3">
                   <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-surface"><s.icon className="size-5 text-primary" /></span>
                   <div className="flex-1">

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, MapPin, HeartHandshake, KeyRound, Smile } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { solutions } from "@/lib/solutions";
+import { solutions, osLifestyle } from "@/lib/solutions";
+import { SolutionImage } from "@/components/site/solution-image";
 import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
@@ -81,10 +82,10 @@ function Index() {
         <p className="mt-3 max-w-2xl text-muted-foreground">Made by 3BI. Pick one, try it, and we'll help you set it up.</p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {solutions.map((s) => (
-            <a key={s.slug} href={s.url} target="_blank" rel="noopener" className="panel group flex flex-col p-5 transition-colors hover:border-primary/60">
-              <s.icon className="size-5 text-primary" />
-              <h3 className="mt-3 flex items-center gap-1 text-lg font-semibold">{s.name} <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.tagline}</p>
+            <a key={s.slug} href={s.url} target="_blank" rel="noopener" className="panel group flex flex-col overflow-hidden p-3 transition-colors hover:border-primary/60">
+              <SolutionImage s={s} />
+              <h3 className="mt-3 px-2 flex items-center gap-1 text-lg font-semibold">{s.name} <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></h3>
+              <p className="mt-1.5 px-2 pb-2 text-sm leading-relaxed text-muted-foreground">{s.tagline}</p>
             </a>
           ))}
           <Link to="/solutions" className="panel flex flex-col justify-center p-5 text-primary transition-colors hover:border-primary/60 lg:col-span-2">
@@ -94,7 +95,19 @@ function Index() {
         </div>
       </section>
 
-      <section id="helper" className="scroll-mt-20 border-y border-border bg-surface/20">
+      <section className="border-y border-border bg-surface/20">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 md:grid-cols-2 md:py-20">
+          <img src={osLifestyle} alt="3BI OS on a living room TV and a phone, showing mail, calendar, files, video calls and maps" width={1280} height={800} loading="lazy" decoding="async" className="w-full rounded-xl border border-primary/20" />
+          <div>
+            <p className="eyebrow">3BI OS</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">One screen for everything</h2>
+            <p className="mt-3 text-muted-foreground">Mail, calendar, files, video calls and maps together — on your TV, computer, or phone. Less app-hopping, more getting things done.</p>
+            <Button asChild size="lg" variant="outline" className="mt-6"><a href="https://os.3bi.io" target="_blank" rel="noopener">See OS <ArrowUpRight className="size-4" /></a></Button>
+          </div>
+        </div>
+      </section>
+
+      <section id="helper" className="scroll-mt-20 border-b border-border">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1fr_1.3fr] md:py-20">
           <div>
             <p className="eyebrow">Not sure where to start?</p>
