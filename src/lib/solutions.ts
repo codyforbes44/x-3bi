@@ -1,6 +1,7 @@
 import { CalendarCheck, Globe2, Briefcase, Cpu, ListChecks, PhoneCall, Smartphone, type LucideIcon } from "lucide-react";
 
 import bookmeImg from "@/assets/solutions/bookme.jpg.asset.json";
+import browserImg from "@/assets/solutions/browser.jpg.asset.json";
 import officeImg from "@/assets/solutions/office.jpg.asset.json";
 import osImg from "@/assets/solutions/os.jpg.asset.json";
 import planitImg from "@/assets/solutions/planit.jpg.asset.json";
@@ -47,6 +48,8 @@ export const solutions: Solution[] = [
     slug: "browser",
     name: "Browser",
     url: "https://browser.3bi.io",
+    image: browserImg.url,
+    imageAlt: "Browser by 3BI: the AI-first browser that thinks with you, over a glowing browser window",
     icon: Globe2,
     tagline: "Get answers from the web in minutes, not hours.",
     forWho: "Shops, offices, and nonprofits doing lots of online research.",
