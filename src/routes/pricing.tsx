@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
-import { CtaBand, PageHero } from "@/components/site/lead-bits";
+import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 import { FaqList, faqJsonLd, type Faq } from "@/components/site/faq";
 
 const faqs: Faq[] = [
@@ -35,7 +35,7 @@ const tiers = [
 function PricingPage() {
   return (
     <>
-      <PageHero eyebrow="Pricing" title="3BI pricing: straightforward, no surprises.">
+      <PageHero eyebrow="Pricing" title={<h1 className={heroTitle}>3BI pricing: straightforward, no surprises.</h1>}>
         Here's what things typically cost. Every project starts with a free chat and a written plan, so you'll know the number before we start.
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-14">

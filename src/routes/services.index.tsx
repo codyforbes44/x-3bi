@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { services } from "@/lib/services";
 import { seo } from "@/lib/seo";
-import { CtaBand, PageHero } from "@/components/site/lead-bits";
+import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 
 export const Route = createFileRoute("/services/")({
   component: ServicesPage,
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/services/")({
 function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Hands-on help, from first steps to full builds.">
+      <PageHero eyebrow="Services" title={<h1 className={heroTitle}>Hands-on help, from first steps to full builds.</h1>}>
         Whether you just want to learn the basics or need something built from scratch, we'll meet you where you are.
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-14">

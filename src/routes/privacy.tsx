@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalPage } from "@/components/site/legal-page";
+import { LegalPage, legalTitle } from "@/components/site/legal-page";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="Effective September 2026">
+    <LegalPage title={<h1 className={legalTitle}>Privacy Policy</h1>} updated="Effective September 2026">
       <h2>Information we collect</h2>
       <p>
         We collect the information you submit directly — name, email, company, area of
