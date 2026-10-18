@@ -1,184 +1,174 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Lock, Radar, Zap, Server } from "lucide-react";
-import { services } from "@/lib/site-content";
+import { ArrowRight, ExternalLink, HandHeart, KeyRound, MapPin, Phone } from "lucide-react";
+import { projects, services, site, solutions } from "@/lib/site-content";
 import { Button } from "@/components/ui/button";
+import { ClosingCta, FaqBlock, seo } from "@/components/site/blocks";
 
 export const Route = createFileRoute("/")({
   component: Index,
-  head: () => ({
-    meta: [
-      { title: "Ʒʙɪ | Modern Engineering & Cognitive Automation" },
-      {
-        name: "description",
-        content:
-          "3BI engineers Voice AI, custom applications, websites, agentic automation, and security inspections — sovereign systems you own.",
-      },
-      {
-        property: "og:title",
-        content: "Ʒʙɪ | Modern Engineering & Cognitive Automation",
-      },
-      {
-        property: "og:description",
-        content:
-          "Sovereign systems, built to spec. Voice AI, custom apps, automation, and security engineering.",
-      },
-      { property: "og:url", content: "https://3bi.io/" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://3bi.io/" }],
-  }),
+  head: () => {
+    const h = seo(
+      "/",
+      "Ʒʙɪ | Local AI Help & Tools in Durant, OK",
+      "3BI is your local AI provider in Durant, OK — easy AI tools, websites, apps, and automation for small businesses. Call 580-238-4777.",
+    );
+    return {
+      ...h,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: "3BI (Ʒʙɪ)",
+            url: site.url,
+            telephone: "+1-580-238-4777",
+            email: site.email,
+            address: { "@type": "PostalAddress", addressLocality: "Durant", addressRegion: "OK", addressCountry: "US" },
+            areaServed: site.areaServed,
+            description: "Local AI resources provider offering AI products and services.",
+          }),
+        },
+      ],
+    };
+  },
 });
 
 const trust = [
-  {
-    icon: Server,
-    title: "Sovereign systems",
-    body: "You own the accounts, the code, the data, and the keys. No lock-in, no rented black boxes.",
-  },
-  {
-    icon: Lock,
-    title: "Encryption posture",
-    body: "TLS in transit, encryption at rest, secrets in managed vaults, least-privilege access by default.",
-  },
-  {
-    icon: Zap,
-    title: "Delivery speed",
-    body: "Scoped in days, first working increment in weeks. Fixed checkpoints instead of open-ended retainers.",
-  },
+  { icon: MapPin, title: "Right here in Durant", body: "Real local people. Grab coffee with us or hop on a call." },
+  { icon: KeyRound, title: "You own your stuff", body: "Your accounts, your data, your code. No lock-in, ever." },
+  { icon: HandHeart, title: "Humans who answer", body: "Call or text and talk to a person who knows your setup." },
+];
+
+const steps = [
+  ["01", "Say hi", "Tell us what's bugging you. A free 30-minute chat."],
+  ["02", "Get a plan", "A simple written plan and price. No surprises."],
+  ["03", "We set it up", "We build or install it, and you see progress weekly."],
+  ["04", "You're rolling", "We train your team and stick around for help."],
 ];
 
 function Index() {
+  const featured = projects[0];
   return (
     <>
-      {/* Hero */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-70" />
         <div
           className="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, color-mix(in oklab, var(--primary) 26%, transparent), transparent 65%)",
-          }}
+          style={{ background: "radial-gradient(circle, color-mix(in oklab, var(--primary) 26%, transparent), transparent 65%)" }}
         />
-        <div className="relative mx-auto max-w-6xl px-5 py-24 md:py-32">
-          <p className="eyebrow">Engineering · Automation · Security</p>
-          <h1 className="mt-5 max-w-3xl text-4xl leading-[1.05] font-bold md:text-6xl">
-            <span className="text-gradient">Modern engineering</span> and cognitive
-            automation for operators who want to own their stack.
+        <div className="relative mx-auto max-w-6xl px-5 py-16 md:py-28">
+          <p className="eyebrow">Durant, OK · Local AI resources</p>
+          <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.05] md:text-6xl">
+            <span className="text-gradient">AI that actually helps</span> — set up by your neighbors in Durant.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Ʒʙɪ designs and ships production systems — neural voice agents, custom
-            applications, automated workflows, and hardened infrastructure — with the
-            engineering discipline usually reserved for internal teams.
+            Not sure where to start with AI? That's what we're here for. Ready-to-go tools, websites, custom apps, and
+            automations — explained in plain English.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <Link to="/contact">
-                Book a consult <ArrowRight className="size-4" />
-              </Link>
+              <Link to="/get-started">Get started free <ArrowRight className="size-4" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link to="/services">Explore services</Link>
+              <Link to="/solutions">See our solutions</Link>
             </Button>
           </div>
-          <p className="mt-6 font-mono text-xs text-muted-foreground">
-            support@3bi.io · 1-888-884-1091
-          </p>
+          <a href={site.phoneHref} className="mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-sm text-muted-foreground hover:text-primary">
+            <Phone className="size-4" /> Rather talk? {site.phone}
+          </a>
         </div>
       </section>
 
-      {/* Trust strip */}
       <section className="border-b border-border">
         <div className="mx-auto grid max-w-6xl gap-px bg-border md:grid-cols-3">
           {trust.map((t) => (
-            <div key={t.title} className="bg-[#010c14] p-7">
+            <div key={t.title} className="bg-background p-6 md:p-7">
               <t.icon className="size-5 text-primary" />
-              <h2 className="mt-4 text-base font-semibold">{t.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {t.body}
-              </p>
+              <h2 className="mt-3 text-base font-semibold">{t.title}</h2>
+              <p className="mt-1.5 text-sm text-muted-foreground">{t.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Service bento */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <p className="eyebrow">Capabilities</p>
-        <h2 className="mt-3 text-3xl font-bold md:text-4xl">Six disciplines, one team</h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          Engagements are scoped independently and can be combined into a single
-          delivery program.
-        </p>
-
-        <div className="mt-10 grid gap-4 md:grid-cols-6">
-          {services.map((s, i) => (
-            <Link
-              key={s.slug}
-              to={s.to}
-              className={`panel group p-6 transition-colors hover:border-primary/60 ${
-                i < 2 ? "md:col-span-3" : i === 5 ? "md:col-span-6" : "md:col-span-2"
-              }`}
-            >
-              <s.icon className="size-5 text-primary" />
-              <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {s.summary}
-              </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-primary">
-                {s.cta}
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-              </span>
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">Solutions</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Ready-made AI tools</h2>
+            <p className="mt-2 max-w-xl text-muted-foreground">Pick one, try it, and we'll help you set it up.</p>
+          </div>
+          <Link to="/solutions" className="font-mono text-xs text-primary">All solutions →</Link>
+        </div>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {solutions.map((s) => (
+            <Link key={s.slug} to="/solutions/$slug" params={{ slug: s.slug }} className="panel group flex gap-4 p-5 transition-colors hover:border-primary/60">
+              <s.icon className="mt-0.5 size-5 shrink-0 text-primary" />
+              <div>
+                <h3 className="font-semibold">{s.name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{s.tagline}</p>
+              </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* How we work */}
       <section className="border-y border-border bg-surface/20">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <p className="eyebrow">Method</p>
-          <h2 className="mt-3 text-3xl font-bold md:text-4xl">How an engagement runs</h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-4">
-            {[
-              ["01", "Consult", "A working session on the problem, constraints, and what success measures."],
-              ["02", "Blueprint", "Architecture, scope, milestones, and a fixed cost or rate band before work starts."],
-              ["03", "Build", "Increments you can inspect. Weekly checkpoints, no silent sprints."],
-              ["04", "Handover", "Credentials, documentation, and an operating runbook transferred to you."],
-            ].map(([n, title, body]) => (
-              <div key={n}>
-                <span className="font-mono text-xs text-primary">{n}</span>
-                <h3 className="mt-2 text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {body}
-                </p>
-              </div>
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <p className="eyebrow">Services</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Need something custom? We build it.</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {services.map((s) => (
+              <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="panel group p-6 transition-colors hover:border-primary/60">
+                <s.icon className="size-5 text-primary" />
+                <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">{s.summary}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-primary">
+                  From {s.startingAt} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Closing CTA */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="panel glow-ring flex flex-col items-start gap-6 p-10 md:flex-row md:items-center md:justify-between">
-          <div>
-            <Radar className="size-5 text-primary" />
-            <h2 className="mt-4 text-2xl font-bold md:text-3xl">
-              Bring us the system you can&apos;t staff for.
-            </h2>
-            <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-              Thirty minutes is usually enough to tell you whether it&apos;s a build, a
-              buy, or a bad idea.
-            </p>
-          </div>
-          <Button asChild size="lg">
-            <Link to="/contact">
-              Book a consult <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-        </div>
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <p className="eyebrow">How it works</p>
+        <h2 className="mt-3 text-3xl font-bold md:text-4xl">Four easy steps</h2>
+        <ol className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
+          {steps.map(([n, t, b]) => (
+            <li key={n} className="border-l-2 border-primary/40 pl-4">
+              <span className="font-mono text-xs text-primary">{n}</span>
+              <h3 className="mt-1 text-lg font-semibold">{t}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{b}</p>
+            </li>
+          ))}
+        </ol>
       </section>
+
+      {featured ? (
+        <section className="mx-auto max-w-6xl px-5 pb-4">
+          <div className="panel flex flex-col gap-5 p-7 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="eyebrow">Recent project</p>
+              <h2 className="mt-2 text-2xl font-bold">{featured.name}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{featured.summary}</p>
+            </div>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Button asChild variant="outline">
+                <a href={featured.url} target="_blank" rel="noopener noreferrer">Visit site <ExternalLink className="size-4" /></a>
+              </Button>
+              <Button asChild variant="ghost">
+                <Link to="/projects">All projects →</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <FaqBlock />
+      <ClosingCta />
     </>
   );
 }

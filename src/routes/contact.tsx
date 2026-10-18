@@ -15,12 +15,12 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Talk to 3BI about Voice AI, custom applications, automation, or security. Email support@3bi.io or call 1-888-884-1091.",
+          "Talk to 3BI in Durant, OK about AI tools, websites, apps, or automation. Email support@3bi.io or call 580-238-4777.",
       },
       { property: "og:title", content: "Contact | Ʒʙɪ (3BI)" },
       {
         property: "og:description",
-        content: "Book a consult with 3BI engineering.",
+        content: "Say hi to your local AI team in Durant, OK.",
       },
       { property: "og:url", content: "https://3bi.io/contact" },
       { property: "og:type", content: "website" },
@@ -65,11 +65,11 @@ function ContactPage() {
         <div className="relative mx-auto max-w-6xl px-5 py-20">
           <p className="eyebrow">Contact</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold md:text-5xl">
-            Book a consult.
+            Let's talk.
           </h1>
           <p className="mt-5 max-w-2xl text-muted-foreground">
             Tell us what you&apos;re building or what&apos;s breaking. You&apos;ll get a
-            direct answer from an engineer, not a sales sequence.
+            real answer from a real person — usually within a business day.
           </p>
         </div>
       </section>
@@ -125,7 +125,7 @@ function ContactPage() {
                       className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       {interests.map((i) => (
-                        <option key={i} value={i} className="bg-[#010c14]">
+                        <option key={i} value={i} className="bg-background">
                           {i}
                         </option>
                       ))}
@@ -168,10 +168,10 @@ function ContactPage() {
                 <Mail className="size-4 text-primary" /> support@3bi.io
               </a>
               <a
-                href="tel:+18888841091"
+                href="tel:+15802384777"
                 className="mt-3 flex items-center gap-2.5 text-sm transition-colors hover:text-primary"
               >
-                <Phone className="size-4 text-primary" /> 1-888-884-1091
+                <Phone className="size-4 text-primary" /> 580-238-4777
               </a>
             </div>
             <div className="panel p-6">
