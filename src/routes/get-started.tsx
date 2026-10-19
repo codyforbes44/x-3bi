@@ -25,7 +25,7 @@ export const Route = createFileRoute("/get-started")({
     }),
 });
 
-const budgets = ["Under $1,000", "$1,000 – $5,000", "$5,000 – $15,000", "$15,000+", "Not sure yet"];
+const budgets = ["Under $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000+", "Not sure yet"];
 const timelines = ["ASAP", "Within a month", "1–3 months", "Just exploring"];
 const times = ["Morning", "Afternoon", "Evening", "Anytime"];
 const prefs = ["Call", "Text", "Email"];
@@ -135,7 +135,7 @@ function GetStarted() {
           <>
             <div className="space-y-2"><Label htmlFor="company">Business name <span className="text-muted-foreground">(optional)</span></Label><Input id="company" value={f.company} onChange={(e) => set("company", e.target.value)} autoComplete="organization" className="h-11" /></div>
             <div className="space-y-2"><Label>Team size</Label><Choice options={["Just me", "2–10", "11–50", "50+"]} value={f.teamSize} onPick={(v) => set("teamSize", v)} /></div>
-            <div className="space-y-2"><Label>Rough budget</Label><Choice options={budgets} value={f.budget} onPick={(v) => set("budget", v)} /></div>
+            <div className="space-y-2"><Label>Rough budget</Label><p className="text-xs text-muted-foreground">One-time or per month — whatever fits.</p><Choice options={budgets} value={f.budget} onPick={(v) => set("budget", v)} /></div>
             <div className="space-y-2"><Label>When would you like to start?</Label><Choice options={timelines} value={f.timeline} onPick={(v) => set("timeline", v)} /></div>
           </>
         ) : (

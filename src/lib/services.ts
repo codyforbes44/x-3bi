@@ -10,11 +10,15 @@ export type Service = {
   deliverables: string[];
   steps: string[];
   related: string[]; // solution slugs
+  price: string;
+  unit: string;
 };
 
 export const services: Service[] = [
   {
     slug: "ai-setup",
+    price: "$95",
+    unit: "per hour",
     title: "AI Setup & Training",
     icon: GraduationCap,
     short: "Brand new to AI? We'll get you set up and comfortable.",
@@ -27,6 +31,8 @@ export const services: Service[] = [
   },
   {
     slug: "websites",
+    price: "Starting at $1,250",
+    unit: "per project",
     title: "Websites",
     icon: Globe,
     short: "Fast, good-looking sites that bring in customers.",
@@ -39,6 +45,8 @@ export const services: Service[] = [
   },
   {
     slug: "custom-apps",
+    price: "$95",
+    unit: "per hour",
     title: "Custom Apps",
     icon: Boxes,
     short: "Software built around how your business really works.",
@@ -51,6 +59,8 @@ export const services: Service[] = [
   },
   {
     slug: "automation",
+    price: "$95",
+    unit: "per hour",
     title: "Automation & AI Helpers",
     icon: Workflow,
     short: "Let AI handle the repetitive stuff — you stay in control.",
@@ -63,6 +73,8 @@ export const services: Service[] = [
   },
   {
     slug: "security",
+    price: "From $500",
+    unit: "per checkup",
     title: "Security Checkups",
     icon: ShieldCheck,
     short: "Find the holes before someone else does.",
@@ -75,6 +87,8 @@ export const services: Service[] = [
   },
   {
     slug: "social",
+    price: "Starting at $500",
+    unit: "per month",
     title: "Social Marketing",
     icon: Megaphone,
     short: "Show up online consistently — without it eating your week.",
@@ -92,3 +106,9 @@ export const interestOptions = [
   "A 3BI solution (BookMe, Voice, etc.)",
   "Not sure yet",
 ];
+
+export const priceOf = (slug: string) => {
+  const s = services.find((x) => x.slug === slug);
+  if (!s) throw new Error(`Unknown service ${slug}`);
+  return { price: s.price, unit: s.unit };
+};
