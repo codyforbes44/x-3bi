@@ -25,11 +25,11 @@ export const Route = createFileRoute("/pricing")({
 });
 
 const tiers = [
-  { name: "AI Setup & Training", price: "$165", unit: "per hour", body: "Get set up and comfortable with AI. Most folks need 2–6 hours.", points: ["In person around Durant or online", "Tools set up on your accounts", "Cheat sheets to keep"], featured: true },
-  { name: "Websites", price: "$4,500 – $18,000", unit: "per project", body: "From a sharp one-pager to a full site with booking and content tools.", points: ["Mobile-first design", "Google-friendly setup", "Training to update it yourself"] },
-  { name: "Custom Apps & Automation", price: "$165", unit: "per hour", body: "Billed against a written plan with a cap, so there are no surprises.", points: ["Weekly progress you can see", "You own the code & accounts", "Handover docs"] },
-  { name: "Security Checkup", price: "From $1,800", unit: "per checkup", body: "A practical review with a ranked, plain-English fix list.", points: ["Accounts & logins review", "Website & software check", "Walk-through call"] },
-  { name: "Social Marketing", price: "$1,500 – $4,500", unit: "per month", body: "Planning, posts, and scheduling handled for you.", points: ["Monthly content plan", "Posts & short videos", "Simple monthly report"] },
+  { name: "AI Setup & Training", price: "$95", unit: "per hour", body: "Get set up and comfortable with AI. Most folks need 2–6 hours.", points: ["In person around Durant or online", "Tools set up on your accounts", "Cheat sheets to keep"], featured: true },
+  { name: "Websites", price: "Starting at $1,250", unit: "per project", body: "From a sharp one-pager to a full site with booking and content tools.", points: ["Mobile-first design", "Google-friendly setup", "Training to update it yourself"] },
+  { name: "Custom Apps & Automation", price: "$95", unit: "per hour", body: "Billed against a written plan with a cap, so there are no surprises.", points: ["Weekly progress you can see", "You own the code & accounts", "Handover docs"] },
+  { name: "Security Checkup", price: "From $500", unit: "per checkup", body: "A practical review with a ranked, plain-English fix list.", points: ["Accounts & logins review", "Website & software check", "Walk-through call"] },
+  { name: "Social Marketing", price: "Starting at $500", unit: "per month", body: "Planning, posts, and scheduling handled for you.", points: ["Monthly content plan", "Posts & short videos", "Simple monthly report"] },
 ];
 
 function PricingPage() {
