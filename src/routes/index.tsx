@@ -1,3 +1,4 @@
+import { CredentialBadge } from "@/components/site/credential-badge";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, MapPin, HeartHandshake, KeyRound, Smile } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -60,7 +61,8 @@ function Index() {
             <Button asChild size="lg"><Link to="/get-started">Get started free <ArrowRight className="size-4" /></Link></Button>
             <Button asChild size="lg" variant="outline"><Link to="/solutions">See our AI tools</Link></Button>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">
+          <div className="mt-6"><CredentialBadge /></div>
+          <p className="mt-4 text-sm text-muted-foreground">
             Rather talk? Call or text <a href={PHONE_TEL} className="text-foreground underline underline-offset-4">{PHONE_DISPLAY}</a>
           </p>
         </div>

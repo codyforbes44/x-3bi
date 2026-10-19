@@ -1,3 +1,4 @@
+import { CredentialBadge } from "@/components/site/credential-badge";
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { seo } from "@/lib/seo";
@@ -39,6 +40,9 @@ function AboutPage() {
         <div className="panel p-6">
           <div className="flex items-center gap-2"><MapPin className="size-5 text-primary" /><h2 className="text-lg font-semibold">Where we work</h2></div>
           <p className="mt-3 text-sm text-muted-foreground">Based in Durant, OK. Happy to meet in person around {SERVICE_AREA.slice(0, -1).join(", ")} — or work with you {SERVICE_AREA[SERVICE_AREA.length - 1]}.</p>
+          <h2 className="mt-5 text-lg font-semibold">Credentials</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Our lead developer is a Google Certified Developer.</p>
+          <div className="mt-3"><CredentialBadge text="Google Certified Developer" /></div>
         </div>
       </section>
       <section className="border-y border-border bg-surface/20">

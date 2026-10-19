@@ -1,3 +1,4 @@
+import { CredentialBadge } from "@/components/site/credential-badge";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, Phone } from "lucide-react";
@@ -104,6 +105,7 @@ function GetStarted() {
             <li key={t} className="panel flex gap-4 p-5"><span className="font-mono text-sm text-primary">0{i + 1}</span><span><span className="block font-semibold">{t}</span><span className="text-sm text-muted-foreground">{b}</span></span></li>
           ))}
         </ol>
+        <div className="mt-6"><CredentialBadge text="Your project is handled by a Google Certified Developer" /></div>
         <div className="mt-8 flex flex-col gap-2 sm:flex-row">
           <Button asChild><Link to="/solutions">Browse our AI tools</Link></Button>
           <Button asChild variant="outline"><a href={PHONE_TEL}><Phone className="size-4" /> Can't wait? Call {PHONE_DISPLAY}</a></Button>

@@ -115,6 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         email: "support@3bi.io",
         address: { "@type": "PostalAddress", addressLocality: "Durant", addressRegion: "OK", addressCountry: "US" },
         areaServed: ["Durant, OK", "Bryan County, OK", "Texoma", "United States"],
+        hasCredential: { "@type": "EducationalOccupationalCredential", name: "Google Certified Developer", url: "https://g.dev/cofyforbes" },
         description: "Local AI resources provider offering AI setup and training, websites, custom apps, automation, and AI products.",
       }),
     },

@@ -1,3 +1,4 @@
+import { CredentialBadge } from "@/components/site/credential-badge";
 import { BrandMark } from "@/components/site/brand-mark";
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
@@ -23,6 +24,7 @@ export function SiteFooter() {
             <a href={`mailto:${EMAIL}`} className="flex min-h-9 items-center gap-2 text-muted-foreground hover:text-primary"><Mail className="size-4" /> {EMAIL}</a>
             <p className="flex min-h-9 items-center gap-2 text-muted-foreground"><MapPin className="size-4" /> {CITY} · serving Texoma &amp; remote</p>
           </div>
+          <div className="mt-4"><CredentialBadge text="Google Certified Developer" /></div>
           <div className="mt-6 max-w-sm"><TipsSignup /></div>
         </div>
 
