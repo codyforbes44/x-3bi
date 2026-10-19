@@ -65,7 +65,7 @@ function PricingPage() {
             <Button asChild variant="outline"><a href="https://voice.3bi.io" target="_blank" rel="noopener">Visit voice.3bi.io <ArrowUpRight className="size-4" /></a></Button>
           </div>
         </div>
-        <p className="mt-6 text-xs text-muted-foreground">Prices are typical ranges; your written plan sets the final number. Third-party software fees are passed through at cost.</p>
+        <p className="mt-6 text-xs text-muted-foreground">Prices are starting points; your written plan sets the final number. Third-party software fees are passed through at cost.</p>
       </section>
       <section className="mx-auto max-w-3xl px-5 pb-4">
         <h2 className="text-2xl font-bold">Pricing questions</h2>
