@@ -31,6 +31,7 @@ function ServicePage() {
     <>
       <PageHero eyebrow={`Services · ${s.title}`} title={<h1 className={heroTitle}>{s.title}: {s.short}</h1>}>
         {s.summary}
+        <p className="mt-5 font-mono text-sm text-primary">{s.price} <span className="text-muted-foreground">{s.unit}</span></p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg"><Link to="/get-started">Get started <ArrowRight className="size-4" /></Link></Button>
           <Button asChild size="lg" variant="outline"><Link to="/pricing">See pricing</Link></Button>

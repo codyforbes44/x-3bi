@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
+import { priceOf } from "@/lib/services";
 import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 import { FaqList, faqJsonLd, type Faq } from "@/components/site/faq";
 
@@ -24,12 +25,12 @@ export const Route = createFileRoute("/pricing")({
   }),
 });
 
-const tiers = [
-  { name: "AI Setup & Training", price: "$95", unit: "per hour", body: "Get set up and comfortable with AI. Most folks need 2–6 hours.", points: ["In person around Durant or online", "Tools set up on your accounts", "Cheat sheets to keep"], featured: true },
-  { name: "Websites", price: "Starting at $1,250", unit: "per project", body: "From a sharp one-pager to a full site with booking and content tools.", points: ["Mobile-first design", "Google-friendly setup", "Training to update it yourself"] },
-  { name: "Custom Apps & Automation", price: "$95", unit: "per hour", body: "Billed against a written plan with a cap, so there are no surprises.", points: ["Weekly progress you can see", "You own the code & accounts", "Handover docs"] },
-  { name: "Security Checkup", price: "From $500", unit: "per checkup", body: "A practical review with a ranked, plain-English fix list.", points: ["Accounts & logins review", "Website & software check", "Walk-through call"] },
-  { name: "Social Marketing", price: "Starting at $500", unit: "per month", body: "Planning, posts, and scheduling handled for you.", points: ["Monthly content plan", "Posts & short videos", "Simple monthly report"] },
+const tiers: { name: string; price: string; unit: string; body: string; points: string[]; featured?: boolean }[] = [
+  { name: "AI Setup & Training", ...priceOf("ai-setup"), body: "Get set up and comfortable with AI. Most folks need 2–6 hours.", points: ["In person around Durant or online", "Tools set up on your accounts", "Cheat sheets to keep"], featured: true },
+  { name: "Websites", ...priceOf("websites"), body: "From a sharp one-pager to a full site with booking and content tools.", points: ["Mobile-first design", "Google-friendly setup", "Training to update it yourself"] },
+  { name: "Custom Apps & Automation", ...priceOf("custom-apps"), body: "Billed against a written plan with a cap, so there are no surprises.", points: ["Weekly progress you can see", "You own the code & accounts", "Handover docs"] },
+  { name: "Security Checkup", ...priceOf("security"), body: "A practical review with a ranked, plain-English fix list.", points: ["Accounts & logins review", "Website & software check", "Walk-through call"] },
+  { name: "Social Marketing", ...priceOf("social"), body: "Planning, posts, and scheduling handled for you.", points: ["Monthly content plan", "Posts & short videos", "Simple monthly report"] },
 ];
 
 function PricingPage() {
