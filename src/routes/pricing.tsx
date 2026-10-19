@@ -25,7 +25,7 @@ export const Route = createFileRoute("/pricing")({
   }),
 });
 
-const tiers = [
+const tiers: { name: string; price: string; unit: string; body: string; points: string[]; featured?: boolean }[] = [
   { name: "AI Setup & Training", ...priceOf("ai-setup"), body: "Get set up and comfortable with AI. Most folks need 2–6 hours.", points: ["In person around Durant or online", "Tools set up on your accounts", "Cheat sheets to keep"], featured: true },
   { name: "Websites", ...priceOf("websites"), body: "From a sharp one-pager to a full site with booking and content tools.", points: ["Mobile-first design", "Google-friendly setup", "Training to update it yourself"] },
   { name: "Custom Apps & Automation", ...priceOf("custom-apps"), body: "Billed against a written plan with a cap, so there are no surprises.", points: ["Weekly progress you can see", "You own the code & accounts", "Handover docs"] },
