@@ -51,6 +51,7 @@ export function SiteFooter() {
               { to: "/projects", label: "Projects" },
               { to: "/pricing", label: "Pricing" },
               { to: "/about", label: "About" },
+              { to: "/security-assessments", label: "Security assessments" },
               { to: "/contact", label: "Contact" },
               { to: "/get-started", label: "Get started" },
               { to: "/privacy", label: "Privacy" },
