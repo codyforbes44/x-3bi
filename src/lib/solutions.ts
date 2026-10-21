@@ -30,7 +30,7 @@ export type Solution = {
   imageAlt?: string;
 };
 
-export const solutions: Solution[] = [
+const solutionList: Solution[] = [
   {
     slug: "bookme",
     name: "BookMe",
@@ -150,5 +150,10 @@ export const solutions: Solution[] = [
     priceNote: "Free",
   },
 ];
+
+// Keep the tool list alphabetical everywhere it renders (home, solutions, footer, forms).
+export const solutions: Solution[] = [...solutionList].sort((a, b) =>
+  a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
+);
 
 export const solutionBySlug = (slug: string) => solutions.find((s) => s.slug === slug);
