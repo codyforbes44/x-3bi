@@ -43,7 +43,7 @@ function SolutionsPage() {
                     <p className="font-mono text-xs text-muted-foreground">{s.url.replace("https://", "")}</p>
                   </div>
                 </div>
-                {s.priceNote ? <p className="mt-3 inline-block rounded-md bg-surface px-2 py-1 font-mono text-xs text-primary">{s.priceNote}</p> : null}
+                {s.priceNote ? <p className="mt-3 self-start rounded-md bg-surface px-2 py-1 font-mono text-xs text-primary">{s.priceNote}</p> : null}
                 <p className="mt-4 font-medium leading-relaxed">{s.tagline}</p>
                 <ul className="mt-3 space-y-1.5">
                   {s.bullets.map((b) => <li key={b} className="flex gap-2 text-sm text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{b}</li>)}
