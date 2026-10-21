@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { services } from "@/lib/services";
 import { SITE_URL } from "@/lib/contact";
+import { assessments } from "@/lib/assessments";
 
-const paths = ["/", "/solutions", "/services", ...services.map((s) => `/services/${s.slug}`), "/projects", "/pricing", "/about", "/contact", "/get-started", "/privacy", "/terms", "/twilio-consent"];
+const paths = ["/", "/solutions", "/services", ...services.map((s) => `/services/${s.slug}`), "/projects", "/security-assessments", ...assessments.map((a) => `/security-assessments/${a.slug}`), "/pricing", "/about", "/contact", "/get-started", "/privacy", "/terms", "/twilio-consent"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

@@ -21,6 +21,8 @@ import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TwilioConsentRouteImport } from './routes/twilio-consent'
 import { Route as VoiceAiRouteImport } from './routes/voice-ai'
+import { Route as SecurityAssessmentsIndexRouteImport } from './routes/security-assessments.index'
+import { Route as SecurityAssessmentsSlugRouteImport } from './routes/security-assessments.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ApiPublicAdviseRouteImport } from './routes/api/public/advise'
@@ -86,6 +88,17 @@ const VoiceAiRoute = VoiceAiRouteImport.update({
   path: '/voice-ai',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SecurityAssessmentsIndexRoute =
+  SecurityAssessmentsIndexRouteImport.update({
+    id: '/security-assessments/',
+    path: '/security-assessments/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SecurityAssessmentsSlugRoute = SecurityAssessmentsSlugRouteImport.update({
+  id: '/security-assessments/$slug',
+  path: '/security-assessments/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -120,7 +133,9 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/twilio-consent': typeof TwilioConsentRoute
   '/voice-ai': typeof VoiceAiRoute
+  '/security-assessments/$slug': typeof SecurityAssessmentsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/security-assessments/': typeof SecurityAssessmentsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/api/public/advise': typeof ApiPublicAdviseRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
@@ -138,7 +153,9 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/twilio-consent': typeof TwilioConsentRoute
   '/voice-ai': typeof VoiceAiRoute
+  '/security-assessments/$slug': typeof SecurityAssessmentsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/security-assessments': typeof SecurityAssessmentsIndexRoute
   '/services': typeof ServicesIndexRoute
   '/api/public/advise': typeof ApiPublicAdviseRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
@@ -157,7 +174,9 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/twilio-consent': typeof TwilioConsentRoute
   '/voice-ai': typeof VoiceAiRoute
+  '/security-assessments/$slug': typeof SecurityAssessmentsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/security-assessments/': typeof SecurityAssessmentsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/api/public/advise': typeof ApiPublicAdviseRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
@@ -177,7 +196,9 @@ export interface FileRouteTypes {
     | '/terms'
     | '/twilio-consent'
     | '/voice-ai'
+    | '/security-assessments/$slug'
     | '/services/$slug'
+    | '/security-assessments/'
     | '/services/'
     | '/api/public/advise'
     | '/api/public/lead'
@@ -195,7 +216,9 @@ export interface FileRouteTypes {
     | '/terms'
     | '/twilio-consent'
     | '/voice-ai'
+    | '/security-assessments/$slug'
     | '/services/$slug'
+    | '/security-assessments'
     | '/services'
     | '/api/public/advise'
     | '/api/public/lead'
@@ -213,7 +236,9 @@ export interface FileRouteTypes {
     | '/terms'
     | '/twilio-consent'
     | '/voice-ai'
+    | '/security-assessments/$slug'
     | '/services/$slug'
+    | '/security-assessments/'
     | '/services/'
     | '/api/public/advise'
     | '/api/public/lead'
@@ -232,7 +257,9 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   TwilioConsentRoute: typeof TwilioConsentRoute
   VoiceAiRoute: typeof VoiceAiRoute
+  SecurityAssessmentsSlugRoute: typeof SecurityAssessmentsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  SecurityAssessmentsIndexRoute: typeof SecurityAssessmentsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiPublicAdviseRoute: typeof ApiPublicAdviseRoute
   ApiPublicLeadRoute: typeof ApiPublicLeadRoute
@@ -324,6 +351,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoiceAiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/security-assessments/': {
+      id: '/security-assessments/'
+      path: '/security-assessments'
+      fullPath: '/security-assessments/'
+      preLoaderRoute: typeof SecurityAssessmentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security-assessments/$slug': {
+      id: '/security-assessments/$slug'
+      path: '/security-assessments/$slug'
+      fullPath: '/security-assessments/$slug'
+      preLoaderRoute: typeof SecurityAssessmentsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -368,7 +409,9 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   TwilioConsentRoute: TwilioConsentRoute,
   VoiceAiRoute: VoiceAiRoute,
+  SecurityAssessmentsSlugRoute: SecurityAssessmentsSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  SecurityAssessmentsIndexRoute: SecurityAssessmentsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiPublicAdviseRoute: ApiPublicAdviseRoute,
   ApiPublicLeadRoute: ApiPublicLeadRoute,
