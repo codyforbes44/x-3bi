@@ -1,4 +1,5 @@
-import { CalendarCheck, Globe2, Briefcase, Cpu, ListChecks, PhoneCall, Smartphone, type LucideIcon } from "lucide-react";
+import { CalendarCheck, Globe2, Briefcase, Cpu, ListChecks, PhoneCall, Smartphone, Trophy, type LucideIcon } from "lucide-react";
+import linkdenImg from "@/assets/solutions/linkden.jpg.asset.json";
 
 import bookmeImg from "@/assets/solutions/bookme.jpg.asset.json";
 import browserImg from "@/assets/solutions/browser.jpg.asset.json";
@@ -132,6 +133,21 @@ export const solutions: Solution[] = [
     service: "automation",
     starter: true,
     priceNote: "From $29/mo · 14 days free",
+  },
+  {
+    slug: "linkden",
+    name: "LinkDen",
+    url: "https://linkden.me",
+    image: linkdenImg.url,
+    imageAlt: "LinkDen.me: the safe link page for student-athletes",
+    icon: Trophy,
+    tagline: "A safe link page for student-athletes, free.",
+    forWho: "Student-athletes, sports parents, coaches, and school teams.",
+    bullets: ["One page for highlights, stats, and links", "Parent consent and US-only access keep it safe", "Private contact form for coaches, plus visitor stats"],
+    pairsWith: "",
+    pairNote: "",
+    service: "social",
+    priceNote: "Free",
   },
 ];
 
