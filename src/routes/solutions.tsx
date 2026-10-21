@@ -11,8 +11,8 @@ export const Route = createFileRoute("/solutions")({
   component: SolutionsPage,
   head: () =>
     seo({
-      title: "AI Solutions from 3BI in Durant, OK — BookMe, SixVox, Voice & more",
-      description: "Seven AI tools from 3BI in Durant, OK — including Browser, which builds a website from one sentence. BookMe, Office, OS, PlanIt, SixVox, Voice too.",
+      title: "AI Solutions from 3BI in Durant, OK — BookMe, SixVox, LinkDen & more",
+      description: "Eight tools from 3BI in Durant, OK — Browser builds a website from one sentence, plus BookMe, LinkDen, Office, OS, PlanIt, SixVox and Voice.",
       path: "/solutions",
       image: { path: "/og-home.jpg", alt: "3BI — Your local AI team in Durant, OK" },
     }),
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/solutions")({
 function SolutionsPage() {
   return (
     <>
-      <PageHero eyebrow="Solutions" title={<h1 className={heroTitle}>3BI solutions: seven AI tools, one local team behind them.</h1>}>
+      <PageHero eyebrow="Solutions" title={<h1 className={heroTitle}>3BI solutions: eight tools, one local team behind them.</h1>}>
         Every 3BI tool works on its own and works even better together. Try any of them, and if you'd like a hand, our Durant team will set it up with you.
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-14">
@@ -43,7 +43,7 @@ function SolutionsPage() {
                     <p className="font-mono text-xs text-muted-foreground">{s.url.replace("https://", "")}</p>
                   </div>
                 </div>
-                {s.priceNote ? <p className="mt-3 inline-block rounded-md bg-surface px-2 py-1 font-mono text-xs text-primary">{s.priceNote}</p> : null}
+                {s.priceNote ? <p className="mt-3 self-start rounded-md bg-surface px-2 py-1 font-mono text-xs text-primary">{s.priceNote}</p> : null}
                 <p className="mt-4 font-medium leading-relaxed">{s.tagline}</p>
                 <ul className="mt-3 space-y-1.5">
                   {s.bullets.map((b) => <li key={b} className="flex gap-2 text-sm text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{b}</li>)}
