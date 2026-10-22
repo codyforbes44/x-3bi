@@ -22,10 +22,10 @@ export const Route = createFileRoute("/api/public/digest")({
           .sort((a, b) => b.n - a.n);
         const total = rows.reduce((a, r) => a + r.n, 0);
 
-        const html = `<h2>Resources clicks — last 7 days</h2><p>Total: <b>${total}</b></p><table cellpadding="6">${rows
+        const html = `<h2>Cool Tech clicks — last 7 days</h2><p>Total: <b>${total}</b></p><table cellpadding="6">${rows
           .map((r) => `<tr><td>${esc(r.name)}</td><td align="right">${r.n}</td></tr>`)
           .join("")}</table><p>Revenue lives in the admin page: https://3bi.io/admin/resources</p>`;
-        await sendEmail({ to: INBOX, subject: `Resources clicks this week: ${total}`, html });
+        await sendEmail({ to: INBOX, subject: `Cool Tech clicks this week: ${total}`, html });
         return Response.json({ ok: true, total });
       },
     },

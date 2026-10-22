@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AffiliateDisclosureRouteImport } from './routes/affiliate-disclosure'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CoolTechRouteImport } from './routes/cool-tech'
 import { Route as GetStartedRouteImport } from './routes/get-started'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -62,6 +63,11 @@ const AuthRoute = AuthRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoolTechRoute = CoolTechRouteImport.update({
+  id: '/cool-tech',
+  path: '/cool-tech',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GetStartedRoute = GetStartedRouteImport.update({
@@ -168,6 +174,7 @@ export interface FileRoutesByFullPath {
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/cool-tech': typeof CoolTechRoute
   '/get-started': typeof GetStartedRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/cool-tech': typeof CoolTechRoute
   '/get-started': typeof GetStartedRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/cool-tech': typeof CoolTechRoute
   '/get-started': typeof GetStartedRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -250,6 +259,7 @@ export interface FileRouteTypes {
     | '/affiliate-disclosure'
     | '/auth'
     | '/contact'
+    | '/cool-tech'
     | '/get-started'
     | '/pricing'
     | '/privacy'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/affiliate-disclosure'
     | '/auth'
     | '/contact'
+    | '/cool-tech'
     | '/get-started'
     | '/pricing'
     | '/privacy'
@@ -303,6 +314,7 @@ export interface FileRouteTypes {
     | '/affiliate-disclosure'
     | '/auth'
     | '/contact'
+    | '/cool-tech'
     | '/get-started'
     | '/pricing'
     | '/privacy'
@@ -331,6 +343,7 @@ export interface RootRouteChildren {
   AffiliateDisclosureRoute: typeof AffiliateDisclosureRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
+  CoolTechRoute: typeof CoolTechRoute
   GetStartedRoute: typeof GetStartedRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -393,6 +406,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cool-tech': {
+      id: '/cool-tech'
+      path: '/cool-tech'
+      fullPath: '/cool-tech'
+      preLoaderRoute: typeof CoolTechRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/get-started': {
@@ -549,6 +569,7 @@ const rootRouteChildren: RootRouteChildren = {
   AffiliateDisclosureRoute: AffiliateDisclosureRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
+  CoolTechRoute: CoolTechRoute,
   GetStartedRoute: GetStartedRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
