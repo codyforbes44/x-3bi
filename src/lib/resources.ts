@@ -1,3 +1,14 @@
+import img_hoverair_versa from "@/assets/resources/hoverair-versa.jpg.asset.json";
+import img_roborock_saros_z70 from "@/assets/resources/roborock-saros-z70.jpg.asset.json";
+import img_khadas_mind from "@/assets/resources/khadas-mind.jpg.asset.json";
+import img_nike_x_hyperice_hyperslides from "@/assets/resources/nike-x-hyperice-hyperslides.jpg.asset.json";
+import img_embr_wave_2 from "@/assets/resources/embr-wave-2.jpg.asset.json";
+import img_lava_genie from "@/assets/resources/lava-genie.jpg.asset.json";
+import img_rheofit_a1 from "@/assets/resources/rheofit-a1.jpg.asset.json";
+import img_caira from "@/assets/resources/caira.jpg.asset.json";
+import img_glyde from "@/assets/resources/glyde.jpg.asset.json";
+import img_therabot from "@/assets/resources/therabot.jpg.asset.json";
+import img_mouthpad from "@/assets/resources/mouthpad.jpg.asset.json";
 /**
  * Products 3BI likes and recommends. Plain URLs for now — when affiliate
  * partnerships start, swap `url` for the tracked link and nothing else changes.
@@ -15,6 +26,9 @@ export type Resource = {
   section: ResourceSection;
   /** Paste the approved affiliate tracking link here; it overrides `url`. */
   affiliateUrl?: string;
+  /** Product photo from the maker's site (CDN url). */
+  image?: string;
+  imageAlt?: string;
 };
 
 export type ResourceWithSlug = Resource & { slug: string };
@@ -133,7 +147,24 @@ const resourceList: Resource[] = [
   },
 ];
 
-export const resources: ResourceWithSlug[] = resourceList.map((r) => ({ ...r, slug: slugify(r.name) }));
+const images: Record<string, { image: string; imageAlt: string }> = {
+  "hoverair-versa": { image: img_hoverair_versa.url, imageAlt: "HoverAir flying camera following a surfer" },
+  "roborock-saros-z70": { image: img_roborock_saros_z70.url, imageAlt: "Roborock Saros Z70 robot vacuum with its dock" },
+  "khadas-mind": { image: img_khadas_mind.url, imageAlt: "Khadas Mind modular PC with its docks and screens" },
+  "nike-x-hyperice-hyperslides": { image: img_nike_x_hyperice_hyperslides.url, imageAlt: "Nike x Hyperice heated slide" },
+  "embr-wave-2": { image: img_embr_wave_2.url, imageAlt: "Embr Wave worn on the wrist" },
+  "lava-genie": { image: img_lava_genie.url, imageAlt: "LAVA GENIE stringless smart guitar" },
+  "rheofit-a1": { image: img_rheofit_a1.url, imageAlt: "RheoFit A1 automatic foam roller" },
+  "caira": { image: img_caira.url, imageAlt: "Caira camera held in an open hand" },
+  "glyde": { image: img_glyde.url, imageAlt: "Man trimming his hair with the GLYDE clipper" },
+  "therabot": { image: img_therabot.url, imageAlt: "Therabot leg massager" },
+  "mouthpad": { image: img_mouthpad.url, imageAlt: "MouthPad tongue-controlled mouthpiece" },
+};
+
+export const resources: ResourceWithSlug[] = resourceList.map((r) => {
+  const slug = slugify(r.name);
+  return { ...images[slug], ...r, slug };
+});
 
 export function resourceBySlug(slug: string) {
   return resources.find((r) => r.slug === slug);
