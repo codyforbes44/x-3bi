@@ -7,7 +7,6 @@ import webp_lava_genie from "@/assets/resources/lava-genie.webp.asset.json";
 import webp_rheofit_a1 from "@/assets/resources/rheofit-a1.webp.asset.json";
 import webp_caira from "@/assets/resources/caira.webp.asset.json";
 import webp_glyde from "@/assets/resources/glyde.webp.asset.json";
-import webp_therabot from "@/assets/resources/therabot.webp.asset.json";
 import webp_mouthpad from "@/assets/resources/mouthpad.webp.asset.json";
 import webp_ecoflow_power_hat from "@/assets/resources/ecoflow-power-hat.webp.asset.json";
 import img_hoverair_versa from "@/assets/resources/hoverair-versa.jpg.asset.json";
@@ -19,7 +18,6 @@ import img_lava_genie from "@/assets/resources/lava-genie.jpg.asset.json";
 import img_rheofit_a1 from "@/assets/resources/rheofit-a1.jpg.asset.json";
 import img_caira from "@/assets/resources/caira.jpg.asset.json";
 import img_glyde from "@/assets/resources/glyde.jpg.asset.json";
-import img_therabot from "@/assets/resources/therabot.jpg.asset.json";
 import img_mouthpad from "@/assets/resources/mouthpad.jpg.asset.json";
 import img_ecoflow_power_hat from "@/assets/resources/ecoflow-power-hat.jpg.asset.json";
 /**
@@ -147,13 +145,6 @@ const resourceList: Resource[] = [
     section: "explore",
   },
   {
-    name: "Therabot",
-    maker: "Therabot",
-    blurb: "A robotic leg massager — it wraps around your calves and works them for you after a long shift on your feet.",
-    url: "https://therabot.com/",
-    section: "explore",
-  },
-  {
     name: "MouthPad",
     maker: "Augmental",
     blurb: "A tongue-controlled touchpad — it sits in your mouth and lets you drive a phone or computer without your hands, which matters for a lot of people.",
@@ -172,7 +163,6 @@ const images: Record<string, { image: string; imageWebp: string; imageAlt: strin
   "rheofit-a1": { image: img_rheofit_a1.url, imageWebp: webp_rheofit_a1.url, imageAlt: "RheoFit A1 automatic foam roller" },
   "caira": { image: img_caira.url, imageWebp: webp_caira.url, imageAlt: "Caira camera" },
   "glyde": { image: img_glyde.url, imageWebp: webp_glyde.url, imageAlt: "GLYDE hair clipper" },
-  "therabot": { image: img_therabot.url, imageWebp: webp_therabot.url, imageAlt: "Therabot leg massager" },
   "mouthpad": { image: img_mouthpad.url, imageWebp: webp_mouthpad.url, imageAlt: "MouthPad tongue-controlled mouthpiece" },
   "ecoflow-power-hat": { image: img_ecoflow_power_hat.url, imageWebp: webp_ecoflow_power_hat.url, imageAlt: "EcoFlow Power Hat solar hat with chin strap" },
 };
