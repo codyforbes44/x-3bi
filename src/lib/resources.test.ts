@@ -1,5 +1,11 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { AMAZON_ASSOCIATES_ENABLED } from "./affiliate-note";
 import { resources, resourceSections } from "./resources";
+
+const routesDir = fileURLToPath(new URL("../routes", import.meta.url));
 
 describe("resources", () => {
   it("has 5 featured partners and 7 more to explore", () => {
@@ -18,6 +24,14 @@ describe("resources", () => {
     ]);
   });
 
+  it("points each product at the exact page Cody gave", () => {
+    const urls: Record<string, string> = Object.fromEntries(resources.map((r) => [r.slug, r.url]));
+    expect(urls["hoverair-versa"]).toBe("https://hoverair.com/pages/versa");
+    expect(urls["embr-wave-2"]).toBe("https://embrlabs.com/products/embr-wave-2");
+    expect(urls["nike-x-hyperice-hyperslides"]).toBe("https://hyperice.com/products/hyperslide-black");
+    expect(urls["ecoflow-power-hat"]).toBe("https://us.ecoflow.com/products/solar-power-hat");
+  });
+
   it("gives every entry a maker, a blurb, and a plain https link with no tracking", () => {
     for (const r of resources) {
       expect(r.maker.length).toBeGreaterThan(0);
@@ -32,5 +46,19 @@ describe("resources", () => {
     const text = resources.map((r) => `${r.name} ${r.maker} ${r.blurb}`).join(" ").toLowerCase();
     expect(text).not.toContain("commission");
     expect(text).not.toMatch(/\$\d/);
+  });
+});
+
+describe("Amazon Associates claim", () => {
+  it("stays switched off while the account is inactive", () => {
+    expect(AMAZON_ASSOCIATES_ENABLED).toBe(false);
+  });
+
+  it("is not stated on any page", () => {
+    const pages = readdirSync(routesDir).filter((f) => /\.(tsx|ts)$/.test(f));
+    const claiming = pages.filter((f) =>
+      readFileSync(join(routesDir, f), "utf8").includes("As an Amazon Associate"),
+    );
+    expect(claiming).toEqual([]);
   });
 });
