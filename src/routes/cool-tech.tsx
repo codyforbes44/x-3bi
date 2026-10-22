@@ -5,7 +5,7 @@ import { resources, resourceSections, type Resource, type ResourceSection, goPat
 import { seo } from "@/lib/seo";
 import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 
-export const Route = createFileRoute("/resources")({
+export const Route = createFileRoute("/cool-tech")({
   component: ResourcesPage,
   head: () =>
     seo({
@@ -63,10 +63,10 @@ function ResourceCard({ r, wide }: { r: Resource; wide: boolean }) {
   );
 }
 
-function ResourcesPage() {
+function CoolTechPage() {
   return (
     <>
-      <PageHero eyebrow="Resources" title={<h1 className={heroTitle}>Cool tech we're watching.</h1>}>
+      <PageHero eyebrow="Cool Tech" title={<h1 className={heroTitle}>Cool tech we're watching.</h1>}>
         Every now and then a gadget shows up that makes us stop and say "okay, that's neat." This is our running list — the
         futuristic stuff we like, keep an eye on, and recommend to people who ask. No jargon, no spec sheets: just what a thing
         is and why it caught our attention.
