@@ -33,7 +33,7 @@ function ResourceCard({ r, wide }: { r: Resource; wide: boolean }) {
           {r.image ? (
             <picture>
               {r.imageWebp ? <source srcSet={r.imageWebp} type="image/webp" /> : null}
-              <img src={r.image} alt={r.imageAlt ?? r.name} width={1200} height={630} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
+              <img src={r.image} alt={r.imageAlt ?? r.name} width={1200} height={630} loading="lazy" decoding="async" className="size-full object-contain p-4 transition-transform duration-500 hover:scale-[1.03] sm:p-6" />
             </picture>
           ) : (
             <div className="grid size-full place-items-center grid-bg">
@@ -71,6 +71,13 @@ function CoolTechPage() {
         futuristic stuff we like, keep an eye on, and recommend to people who ask. No jargon, no spec sheets: just what a thing
         is and why it caught our attention.
       </PageHero>
+
+      <p className="mx-auto max-w-6xl px-5 pt-6 text-sm text-muted-foreground">
+        Some links may earn 3BI a commission at no cost to you.{" "}
+        <Link to="/affiliate-disclosure" className="underline underline-offset-4 hover:text-foreground">
+          Affiliate disclosure
+        </Link>
+      </p>
 
 
       {resourceSections.map((section) => {

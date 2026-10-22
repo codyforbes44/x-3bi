@@ -81,7 +81,7 @@ function PrivacyPage() {
         (for example 3bi.io/go/product-name) before sending you to the maker's site. When you click,
         we record only which product was clicked, the time, and which of our pages the click came from.
         We don't set cookies for this, and we don't store your name, IP address, or other personal details
-        with the click. Once you land on a partner's site (including Amazon), their own privacy policy and
+        with the click. Once you land on the partner's site, their own privacy policy and
         cookies apply. See our <a href="/affiliate-disclosure">affiliate disclosure</a>.
       </p>
 

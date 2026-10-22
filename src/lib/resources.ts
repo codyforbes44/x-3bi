@@ -78,7 +78,7 @@ const resourceList: Resource[] = [
     name: "HoverAir Versa",
     maker: "Zero Zero Robotics",
     blurb: "A pocket flying camera — a drone that folds down small enough to toss in a bag, so you can get an aerial shot without hauling gear.",
-    url: "https://hoverair.com",
+    url: "https://hoverair.com/pages/versa",
     section: "featured",
   },
   {
@@ -99,21 +99,21 @@ const resourceList: Resource[] = [
     name: "Nike x Hyperice HyperSlides",
     maker: "Hyperice",
     blurb: "Heated massage slides you wear on your feet — a warm-up and mobility tool made with Nike, built for recovery between events.",
-    url: "https://hyperice.com",
+    url: "https://hyperice.com/products/hyperslide-black",
     section: "featured",
   },
   {
     name: "EcoFlow Power Hat",
     maker: "EcoFlow",
     blurb: "A solar-powered hat with a small panel along the brim, so a long day outside can top up a phone or a light as you go.",
-    url: "https://us.ecoflow.com",
+    url: "https://us.ecoflow.com/products/solar-power-hat",
     section: "featured",
   },
   {
     name: "Embr Wave 2",
     maker: "Embr Labs",
     blurb: "A wrist thermostat — it warms or cools your wrist to make you feel comfortable, instead of turning the whole house up or down.",
-    url: "https://embrlabs.com",
+    url: "https://embrlabs.com/products/embr-wave-2",
     section: "explore",
   },
   {
