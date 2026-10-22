@@ -161,15 +161,15 @@ const resourceList: Resource[] = [
 ];
 
 const images: Record<string, { image: string; imageWebp: string; imageAlt: string }> = {
-  "hoverair-versa": { image: img_hoverair_versa.url, imageWebp: webp_hoverair_versa.url, imageAlt: "HoverAir flying camera following a surfer" },
+  "hoverair-versa": { image: img_hoverair_versa.url, imageWebp: webp_hoverair_versa.url, imageAlt: "HoverAir Versa flying camera in a studio shot" },
   "roborock-saros-z70": { image: img_roborock_saros_z70.url, imageWebp: webp_roborock_saros_z70.url, imageAlt: "Roborock Saros Z70 robot vacuum with its dock" },
   "khadas-mind": { image: img_khadas_mind.url, imageWebp: webp_khadas_mind.url, imageAlt: "Khadas Mind modular PC with its docks and screens" },
   "nike-x-hyperice-hyperslides": { image: img_nike_x_hyperice_hyperslides.url, imageWebp: webp_nike_x_hyperice_hyperslides.url, imageAlt: "Nike x Hyperice heated slide" },
-  "embr-wave-2": { image: img_embr_wave_2.url, imageWebp: webp_embr_wave_2.url, imageAlt: "Embr Wave worn on the wrist" },
+  "embr-wave-2": { image: img_embr_wave_2.url, imageWebp: webp_embr_wave_2.url, imageAlt: "Embr Wave 2 wrist device" },
   "lava-genie": { image: img_lava_genie.url, imageWebp: webp_lava_genie.url, imageAlt: "LAVA GENIE stringless smart guitar" },
   "rheofit-a1": { image: img_rheofit_a1.url, imageWebp: webp_rheofit_a1.url, imageAlt: "RheoFit A1 automatic foam roller" },
-  "caira": { image: img_caira.url, imageWebp: webp_caira.url, imageAlt: "Caira camera held in an open hand" },
-  "glyde": { image: img_glyde.url, imageWebp: webp_glyde.url, imageAlt: "Man trimming his hair with the GLYDE clipper" },
+  "caira": { image: img_caira.url, imageWebp: webp_caira.url, imageAlt: "Caira camera" },
+  "glyde": { image: img_glyde.url, imageWebp: webp_glyde.url, imageAlt: "GLYDE hair clipper" },
   "therabot": { image: img_therabot.url, imageWebp: webp_therabot.url, imageAlt: "Therabot leg massager" },
   "mouthpad": { image: img_mouthpad.url, imageWebp: webp_mouthpad.url, imageAlt: "MouthPad tongue-controlled mouthpiece" },
 };
