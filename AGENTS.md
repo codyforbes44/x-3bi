@@ -14,4 +14,4 @@
 - All visitor forms post to `/api/public/lead`, which validates with the shared schema in `src/lib/lead.ts` and emails via Resend (connector gateway) in `src/lib/email.server.ts`; one endpoint keeps spam checks and delivery consistent.
 - Per-page SEO uses the `seo()` helper in `src/lib/seo.ts`; keeps titles, OG tags, and canonicals uniform.
 - Solutions are external subdomains linked out, not routes on this site; each product owns its own site.
-- Resources product links go through /go/$slug, which logs a click server-side and redirects to affiliateUrl ?? url; only known slugs redirect, so there's no open redirect.
+- Cool Tech product links go through /go/$slug, which logs a click server-side and redirects to affiliateUrl ?? url; only known slugs redirect, so there's no open redirect.
