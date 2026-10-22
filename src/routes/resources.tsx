@@ -72,7 +72,7 @@ function ResourcesPage() {
         const items = resources.filter((r) => r.section === section.key);
         if (!items.length) return null;
         return (
-          <section key={section.key} id={section.key} className="mx-auto max-w-6xl px-5 py-12">
+          <section key={section.key} id={section.key} className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="eyebrow">{section.label}</p>
