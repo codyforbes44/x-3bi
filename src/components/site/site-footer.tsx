@@ -49,7 +49,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-1 text-sm">
             {([
               { to: "/projects", label: "Projects" },
-              { to: "/resources", label: "Resources" },
+              { to: "/cool-tech", label: "Cool Tech" },
               { to: "/pricing", label: "Pricing" },
               { to: "/about", label: "About" },
               { to: "/security-assessments", label: "Security assessments" },

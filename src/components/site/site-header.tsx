@@ -18,7 +18,7 @@ import { PHONE_DISPLAY, PHONE_SMS, PHONE_TEL } from "@/lib/contact";
 
 const plain = [
   { to: "/projects", label: "Projects" },
-  { to: "/resources", label: "Resources" },
+  { to: "/cool-tech", label: "Cool Tech" },
   { to: "/pricing", label: "Pricing" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },

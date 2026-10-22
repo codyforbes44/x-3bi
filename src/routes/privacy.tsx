@@ -33,7 +33,7 @@ function PrivacyPage() {
       <p>
         We collect the information you submit directly — name, email, company, area of
         interest, and message content — plus standard server logs such as IP address,
-        user agent, and request time. When you click a product link on our Resources page, we
+        user agent, and request time. When you click a product link on our Cool Tech page, we
         count the click (which product, when, and which page it came from) — no cookies and no
         personal details.
       </p>
@@ -77,7 +77,7 @@ function PrivacyPage() {
 
       <h2>Affiliate links and click counting</h2>
       <p>
-        Product buttons on our <a href="/resources">Resources</a> page go through a short 3bi.io link
+        Product buttons on our <a href="/cool-tech">Cool Tech</a> page go through a short 3bi.io link
         (for example 3bi.io/go/product-name) before sending you to the maker's site. When you click,
         we record only which product was clicked, the time, and which of our pages the click came from.
         We don't set cookies for this, and we don't store your name, IP address, or other personal details

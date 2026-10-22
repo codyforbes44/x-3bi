@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/_authenticated/admin/resources")({
   head: () => ({
     meta: [
-      { title: "Resources clicks & revenue | 3BI admin" },
+      { title: "Cool Tech clicks & revenue | 3BI admin" },
       { name: "description", content: "Private affiliate report." },
       { name: "robots", content: "noindex" },
     ],
@@ -67,7 +67,7 @@ function AdminResources() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-12">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl font-bold">Resources: clicks &amp; revenue</h1>
+        <h1 className="font-display text-3xl font-bold">Cool Tech: clicks &amp; revenue</h1>
         <Button variant="outline" onClick={signOut}>Sign out</Button>
       </div>
       <p className="mt-2 text-sm text-muted-foreground">

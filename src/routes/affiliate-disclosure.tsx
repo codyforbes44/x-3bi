@@ -3,7 +3,7 @@ import { LegalPage, legalTitle } from "@/components/site/legal-page";
 
 const URL = "https://3bi.io/affiliate-disclosure";
 const TITLE = "Affiliate Disclosure | Ʒʙɪ (3BI)";
-const DESC = "How 3BI earns from links on its Resources page, why our picks stay independent, and our Amazon Associates statement.";
+const DESC = "How 3BI earns from links on its Cool Tech page, why our picks stay independent, and our Amazon Associates statement.";
 
 export const Route = createFileRoute("/affiliate-disclosure")({
   component: AffiliateDisclosurePage,
@@ -26,7 +26,7 @@ function AffiliateDisclosurePage() {
     <LegalPage title={<h1 className={legalTitle}>Affiliate Disclosure</h1>} updated="Effective October 2026">
       <h2>The short version</h2>
       <p>
-        Some product links on our <Link to="/resources">Resources</Link> page are affiliate links. If you buy
+        Some product links on our <Link to="/cool-tech">Cool Tech</Link> page are affiliate links. If you buy
         something after clicking one, 3BI may earn a commission. It costs you nothing extra — the price is the same
         either way.
       </p>
