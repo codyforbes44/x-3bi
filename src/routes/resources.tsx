@@ -28,6 +28,13 @@ const span: Record<ResourceSection, (i: number) => string> = {
 function ResourceCard({ r, wide }: { r: Resource; wide: boolean }) {
   return (
     <article className="panel flex flex-col p-6">
+      {r.image ? (
+        <a href={goPath(r)} target="_blank" rel="sponsored noopener" tabIndex={-1} aria-hidden="true" className="mb-5 block">
+          <div className="aspect-[1200/630] overflow-hidden rounded-lg border border-primary/20 bg-surface">
+            <img src={r.image} alt={r.imageAlt ?? r.name} width={1200} height={630} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
+          </div>
+        </a>
+      ) : null}
       <div className="flex items-start gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-surface font-display text-lg font-bold text-primary">
           {r.name.charAt(0)}
