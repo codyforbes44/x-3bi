@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Info, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { resources, resourceSections, type Resource, type ResourceSection } from "@/lib/resources";
+import { resources, resourceSections, type Resource, type ResourceSection, goPath } from "@/lib/resources";
 import { seo } from "@/lib/seo";
 import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 
@@ -40,7 +40,7 @@ function ResourceCard({ r, wide }: { r: Resource; wide: boolean }) {
       <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{r.blurb}</p>
       <div className="mt-5">
         <Button asChild size="lg" variant="outline">
-          <a href={r.url} target="_blank" rel="sponsored noopener">
+          <a href={goPath(r)} target="_blank" rel="sponsored noopener">
             Visit {r.maker} <ArrowUpRight className="size-4" />
           </a>
         </Button>
