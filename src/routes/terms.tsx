@@ -73,6 +73,16 @@ function TermsPage() {
         engagement giving rise to the claim.
       </p>
 
+      <h2>Affiliate relationships and third-party products</h2>
+      <p>
+        Some links on 3bi.io, especially on our <a href="/resources">Resources</a> page, are affiliate
+        links. 3BI may earn a commission when you buy through them, at no extra cost to you. As an Amazon
+        Associate, 3BI earns from qualifying purchases. Products we link to are sold, shipped, and supported by
+        their makers or sellers, not by 3BI. We make no warranty about third-party products, their prices,
+        availability, or performance, and any purchase is between you and that seller. See our{" "}
+        <a href="/affiliate-disclosure">affiliate disclosure</a>.
+      </p>
+
       <h2>Contact</h2>
       <p>
         Questions: <a href="mailto:support@3bi.io">support@3bi.io</a> ·{" "}

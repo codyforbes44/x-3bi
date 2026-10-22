@@ -49,6 +49,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-1 text-sm">
             {([
               { to: "/projects", label: "Projects" },
+              { to: "/resources", label: "Resources" },
               { to: "/pricing", label: "Pricing" },
               { to: "/about", label: "About" },
               { to: "/security-assessments", label: "Security assessments" },
@@ -56,6 +57,7 @@ export function SiteFooter() {
               { to: "/get-started", label: "Get started" },
               { to: "/privacy", label: "Privacy" },
               { to: "/terms", label: "Terms" },
+              { to: "/affiliate-disclosure", label: "Affiliate disclosure" },
               { to: "/twilio-consent", label: "Messaging consent" },
             ] as const).map((l) => (
               <li key={l.to}><Link to={l.to} className="flex min-h-9 items-center text-muted-foreground hover:text-primary">{l.label}</Link></li>
