@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Info, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { resources, resourceSections, type Resource } from "@/lib/resources";
+import { resources, resourceSections, type Resource, type ResourceSection } from "@/lib/resources";
 import { seo } from "@/lib/seo";
 import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 
@@ -15,7 +15,17 @@ export const Route = createFileRoute("/resources")({
     }),
 });
 
-function ResourceCard({ r }: { r: Resource }) {
+/**
+ * Six columns, so each section's count divides evenly:
+ * featured = 3 + 3 (two wide cards, then three), explore = 3 + 3 + 3
+ * (six cards, then the last card beside the "tell us" panel).
+ */
+const span: Record<ResourceSection, (i: number) => string> = {
+  featured: (i) => (i < 2 ? "lg:col-span-3" : "lg:col-span-2"),
+  explore: (i) => (i < 6 ? "lg:col-span-2" : "lg:col-span-3"),
+};
+
+function ResourceCard({ r, wide }: { r: Resource; wide: boolean }) {
   return (
     <article className="panel flex flex-col p-6">
       <div className="flex items-start gap-3">
@@ -23,7 +33,7 @@ function ResourceCard({ r }: { r: Resource }) {
           {r.name.charAt(0)}
         </span>
         <div className="flex-1">
-          <h3 className="text-lg leading-snug font-semibold">{r.name}</h3>
+          <h3 className={wide ? "text-xl leading-snug font-semibold" : "text-lg leading-snug font-semibold"}>{r.name}</h3>
           <p className="font-mono text-xs text-muted-foreground">{r.maker}</p>
         </div>
       </div>
@@ -72,27 +82,30 @@ function ResourcesPage() {
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">{section.note}</p>
             </div>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((r) => <ResourceCard key={r.url} r={r} />)}
+            <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+              {items.map((r, i) => (
+                <div key={r.url} className={span[section.key](i)}>
+                  <ResourceCard r={r} wide={i < 2 && section.key === "featured"} />
+                </div>
+              ))}
+              {section.key === "explore" ? (
+                <div className="lg:col-span-3">
+                  <div className="panel flex h-full flex-col items-start justify-center gap-3 border-dashed p-6">
+                    <h3 className="text-lg font-semibold">Got a product you think we should check out?</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      We're just getting started with partner links. If you make or sell something we'd genuinely recommend,
+                      tell us — we'd rather hear it from you than miss it.
+                    </p>
+                    <Button asChild size="lg" variant="outline">
+                      <Link to="/contact">Talk to us <Sparkles className="size-4" /></Link>
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
             </div>
           </section>
         );
       })}
-
-      <section className="mx-auto max-w-6xl px-5 pb-4">
-        <div className="panel flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-          <div>
-            <h2 className="text-xl font-semibold">Runs something we should take a look at?</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              We're just getting started with partner links. If you make or sell a gadget we'd genuinely recommend, tell us —
-              we'd rather hear it from you than miss it.
-            </p>
-          </div>
-          <Button asChild size="lg" variant="outline">
-            <Link to="/contact">Talk to us <Sparkles className="size-4" /></Link>
-          </Button>
-        </div>
-      </section>
 
       <CtaBand title="Want help figuring out which of these is worth it?" body="Tell us what you're trying to do and we'll tell you honestly whether a gadget solves it — or whether you don't need it." />
     </>
