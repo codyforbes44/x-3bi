@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage, legalTitle } from "@/components/site/legal-page";
+import { AMAZON_ASSOCIATES_DISCLOSURE, AMAZON_ASSOCIATES_ENABLED } from "@/lib/affiliate-note";
 
 const URL = "https://3bi.io/affiliate-disclosure";
 const TITLE = "Affiliate Disclosure | Ʒʙɪ (3BI)";
-const DESC = "How 3BI earns from links on its Cool Tech page, why our picks stay independent, and our Amazon Associates statement.";
+const DESC = "How 3BI earns from links on its Cool Tech page, why our picks stay independent, and how our product links work.";
 
 export const Route = createFileRoute("/affiliate-disclosure")({
   component: AffiliateDisclosurePage,
@@ -31,14 +32,20 @@ function AffiliateDisclosurePage() {
         either way.
       </p>
 
-      <h2>Amazon Associates</h2>
-      <p>As an Amazon Associate, 3BI earns from qualifying purchases.</p>
+      {/* Amazon Associates: renders only once the account is live — flip AMAZON_ASSOCIATES_ENABLED in src/lib/affiliate-note.ts. */}
+      {AMAZON_ASSOCIATES_ENABLED ? (
+        <>
+          <h2>Amazon Associates</h2>
+          <p>{AMAZON_ASSOCIATES_DISCLOSURE}</p>
+        </>
+      ) : null}
 
       <h2>Our recommendations are independent</h2>
       <p>
         We only list things we'd genuinely point a friend at. Whether a company pays commissions never decides what
-        goes on the page, where it sits, or what we say about it. Nobody pays us to be listed, and we don't accept
-        free products in exchange for a spot.
+        goes on the page, where it sits, or what we say about it. Nobody pays us to be listed. Some products may be
+        provided to us free by the maker for review; we say so when that's the case, and it never guarantees a
+        listing or a positive write-up.
       </p>
 
       <h2>How the links work</h2>

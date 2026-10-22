@@ -15,3 +15,4 @@
 - Per-page SEO uses the `seo()` helper in `src/lib/seo.ts`; keeps titles, OG tags, and canonicals uniform.
 - Solutions are external subdomains linked out, not routes on this site; each product owns its own site.
 - Cool Tech product links go through /go/$slug, which logs a click server-side and redirects to affiliateUrl ?? url; only known slugs redirect, so there's no open redirect.
+- Claims that depend on a partnership we don't hold yet (Amazon Associates) stay behind an exported flag in `src/lib/affiliate-note.ts`, so no page asserts them until that partnership is actually live.
