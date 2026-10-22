@@ -1,3 +1,14 @@
+import webp_hoverair_versa from "@/assets/resources/hoverair-versa.webp.asset.json";
+import webp_roborock_saros_z70 from "@/assets/resources/roborock-saros-z70.webp.asset.json";
+import webp_khadas_mind from "@/assets/resources/khadas-mind.webp.asset.json";
+import webp_nike_x_hyperice_hyperslides from "@/assets/resources/nike-x-hyperice-hyperslides.webp.asset.json";
+import webp_embr_wave_2 from "@/assets/resources/embr-wave-2.webp.asset.json";
+import webp_lava_genie from "@/assets/resources/lava-genie.webp.asset.json";
+import webp_rheofit_a1 from "@/assets/resources/rheofit-a1.webp.asset.json";
+import webp_caira from "@/assets/resources/caira.webp.asset.json";
+import webp_glyde from "@/assets/resources/glyde.webp.asset.json";
+import webp_therabot from "@/assets/resources/therabot.webp.asset.json";
+import webp_mouthpad from "@/assets/resources/mouthpad.webp.asset.json";
 import img_hoverair_versa from "@/assets/resources/hoverair-versa.jpg.asset.json";
 import img_roborock_saros_z70 from "@/assets/resources/roborock-saros-z70.jpg.asset.json";
 import img_khadas_mind from "@/assets/resources/khadas-mind.jpg.asset.json";
@@ -28,6 +39,8 @@ export type Resource = {
   affiliateUrl?: string;
   /** Product photo from the maker's site (CDN url). */
   image?: string;
+  /** Same photo as WebP. */
+  imageWebp?: string;
   imageAlt?: string;
 };
 
@@ -147,18 +160,18 @@ const resourceList: Resource[] = [
   },
 ];
 
-const images: Record<string, { image: string; imageAlt: string }> = {
-  "hoverair-versa": { image: img_hoverair_versa.url, imageAlt: "HoverAir flying camera following a surfer" },
-  "roborock-saros-z70": { image: img_roborock_saros_z70.url, imageAlt: "Roborock Saros Z70 robot vacuum with its dock" },
-  "khadas-mind": { image: img_khadas_mind.url, imageAlt: "Khadas Mind modular PC with its docks and screens" },
-  "nike-x-hyperice-hyperslides": { image: img_nike_x_hyperice_hyperslides.url, imageAlt: "Nike x Hyperice heated slide" },
-  "embr-wave-2": { image: img_embr_wave_2.url, imageAlt: "Embr Wave worn on the wrist" },
-  "lava-genie": { image: img_lava_genie.url, imageAlt: "LAVA GENIE stringless smart guitar" },
-  "rheofit-a1": { image: img_rheofit_a1.url, imageAlt: "RheoFit A1 automatic foam roller" },
-  "caira": { image: img_caira.url, imageAlt: "Caira camera held in an open hand" },
-  "glyde": { image: img_glyde.url, imageAlt: "Man trimming his hair with the GLYDE clipper" },
-  "therabot": { image: img_therabot.url, imageAlt: "Therabot leg massager" },
-  "mouthpad": { image: img_mouthpad.url, imageAlt: "MouthPad tongue-controlled mouthpiece" },
+const images: Record<string, { image: string; imageWebp: string; imageAlt: string }> = {
+  "hoverair-versa": { image: img_hoverair_versa.url, imageWebp: webp_hoverair_versa.url, imageAlt: "HoverAir flying camera following a surfer" },
+  "roborock-saros-z70": { image: img_roborock_saros_z70.url, imageWebp: webp_roborock_saros_z70.url, imageAlt: "Roborock Saros Z70 robot vacuum with its dock" },
+  "khadas-mind": { image: img_khadas_mind.url, imageWebp: webp_khadas_mind.url, imageAlt: "Khadas Mind modular PC with its docks and screens" },
+  "nike-x-hyperice-hyperslides": { image: img_nike_x_hyperice_hyperslides.url, imageWebp: webp_nike_x_hyperice_hyperslides.url, imageAlt: "Nike x Hyperice heated slide" },
+  "embr-wave-2": { image: img_embr_wave_2.url, imageWebp: webp_embr_wave_2.url, imageAlt: "Embr Wave worn on the wrist" },
+  "lava-genie": { image: img_lava_genie.url, imageWebp: webp_lava_genie.url, imageAlt: "LAVA GENIE stringless smart guitar" },
+  "rheofit-a1": { image: img_rheofit_a1.url, imageWebp: webp_rheofit_a1.url, imageAlt: "RheoFit A1 automatic foam roller" },
+  "caira": { image: img_caira.url, imageWebp: webp_caira.url, imageAlt: "Caira camera held in an open hand" },
+  "glyde": { image: img_glyde.url, imageWebp: webp_glyde.url, imageAlt: "Man trimming his hair with the GLYDE clipper" },
+  "therabot": { image: img_therabot.url, imageWebp: webp_therabot.url, imageAlt: "Therabot leg massager" },
+  "mouthpad": { image: img_mouthpad.url, imageWebp: webp_mouthpad.url, imageAlt: "MouthPad tongue-controlled mouthpiece" },
 };
 
 export const resources: ResourceWithSlug[] = resourceList.map((r) => {

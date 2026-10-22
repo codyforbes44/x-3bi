@@ -75,6 +75,16 @@ function PrivacyPage() {
         processes data.
       </p>
 
+      <h2>Affiliate links and click counting</h2>
+      <p>
+        Product buttons on our <a href="/resources">Resources</a> page go through a short 3bi.io link
+        (for example 3bi.io/go/product-name) before sending you to the maker's site. When you click,
+        we record only which product was clicked, the time, and which of our pages the click came from.
+        We don't set cookies for this, and we don't store your name, IP address, or other personal details
+        with the click. Once you land on a partner's site (including Amazon), their own privacy policy and
+        cookies apply. See our <a href="/affiliate-disclosure">affiliate disclosure</a>.
+      </p>
+
       <h2>Contact</h2>
       <p>
         Ʒʙɪ (3BI) · <a href="mailto:support@3bi.io">support@3bi.io</a> ·{" "}

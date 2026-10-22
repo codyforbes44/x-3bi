@@ -28,13 +28,20 @@ const span: Record<ResourceSection, (i: number) => string> = {
 function ResourceCard({ r, wide }: { r: Resource; wide: boolean }) {
   return (
     <article className="panel flex flex-col p-6">
-      {r.image ? (
-        <a href={goPath(r)} target="_blank" rel="sponsored noopener" tabIndex={-1} aria-hidden="true" className="mb-5 block">
-          <div className="aspect-[1200/630] overflow-hidden rounded-lg border border-primary/20 bg-surface">
-            <img src={r.image} alt={r.imageAlt ?? r.name} width={1200} height={630} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
-          </div>
-        </a>
-      ) : null}
+      <a href={goPath(r)} target="_blank" rel="sponsored noopener" tabIndex={-1} aria-hidden="true" className="mb-5 block">
+        <div className="aspect-[1200/630] overflow-hidden rounded-lg border border-border/70 bg-surface">
+          {r.image ? (
+            <picture>
+              {r.imageWebp ? <source srcSet={r.imageWebp} type="image/webp" /> : null}
+              <img src={r.image} alt={r.imageAlt ?? r.name} width={1200} height={630} loading="lazy" decoding="async" className="size-full object-contain p-4 transition-transform duration-500 hover:scale-[1.03] sm:p-6" />
+            </picture>
+          ) : (
+            <div className="grid size-full place-items-center grid-bg">
+              <span className="font-display text-4xl font-bold text-primary">{r.name.charAt(0)}</span>
+            </div>
+          )}
+        </div>
+      </a>
       <div className="flex items-start gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-surface font-display text-lg font-bold text-primary">
           {r.name.charAt(0)}
@@ -70,7 +77,9 @@ function ResourcesPage() {
           <Info className="mt-0.5 size-5 shrink-0 text-primary" />
           <p className="text-sm leading-relaxed text-muted-foreground">
             Some links may be affiliate links; we may earn a commission at no cost to you. It never changes what we put on this
-            page — we only list things we'd genuinely point a friend at.
+            page — we only list things we'd genuinely point a friend at. As an Amazon Associate, 3BI earns from qualifying
+            purchases.{" "}
+            <Link to="/affiliate-disclosure" className="text-primary underline underline-offset-4">Read our affiliate disclosure</Link>.
           </p>
         </div>
       </section>
