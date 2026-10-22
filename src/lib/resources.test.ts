@@ -8,10 +8,14 @@ import { resources, resourceSections } from "./resources";
 const routesDir = fileURLToPath(new URL("../routes", import.meta.url));
 
 describe("resources", () => {
-  it("has 5 featured partners and 7 more to explore", () => {
+  it("has 5 featured partners and 6 more to explore", () => {
     expect(resources.filter((r) => r.section === "featured")).toHaveLength(5);
-    expect(resources.filter((r) => r.section === "explore")).toHaveLength(7);
-    expect(resources).toHaveLength(12);
+    expect(resources.filter((r) => r.section === "explore")).toHaveLength(6);
+    expect(resources).toHaveLength(11);
+  });
+
+  it("no longer lists Therabot", () => {
+    expect(resources.some((r) => r.slug === "therabot" || /therabot/i.test(`${r.name} ${r.maker} ${r.url}`))).toBe(false);
   });
 
   it("names the featured partners in the order Cody gave", () => {
