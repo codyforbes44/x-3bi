@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GetStartedRouteImport } from './routes/get-started'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -22,11 +24,14 @@ import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TwilioConsentRouteImport } from './routes/twilio-consent'
 import { Route as VoiceAiRouteImport } from './routes/voice-ai'
+import { Route as GoSlugRouteImport } from './routes/go.$slug'
 import { Route as SecurityAssessmentsIndexRouteImport } from './routes/security-assessments.index'
 import { Route as SecurityAssessmentsSlugRouteImport } from './routes/security-assessments.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as AuthenticatedAdminResourcesRouteImport } from './routes/_authenticated/admin.resources'
 import { Route as ApiPublicAdviseRouteImport } from './routes/api/public/advise'
+import { Route as ApiPublicDigestRouteImport } from './routes/api/public/digest'
 import { Route as ApiPublicLeadRouteImport } from './routes/api/public/lead'
 
 const IndexRoute = IndexRouteImport.update({
@@ -34,9 +39,18 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -94,6 +108,11 @@ const VoiceAiRoute = VoiceAiRouteImport.update({
   path: '/voice-ai',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GoSlugRoute = GoSlugRouteImport.update({
+  id: '/go/$slug',
+  path: '/go/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SecurityAssessmentsIndexRoute =
   SecurityAssessmentsIndexRouteImport.update({
     id: '/security-assessments/',
@@ -115,9 +134,20 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminResourcesRoute =
+  AuthenticatedAdminResourcesRouteImport.update({
+    id: '/admin/resources',
+    path: '/admin/resources',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicAdviseRoute = ApiPublicAdviseRouteImport.update({
   id: '/api/public/advise',
   path: '/api/public/advise',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDigestRoute = ApiPublicDigestRouteImport.update({
+  id: '/api/public/digest',
+  path: '/api/public/digest',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicLeadRoute = ApiPublicLeadRouteImport.update({
@@ -129,6 +159,7 @@ const ApiPublicLeadRoute = ApiPublicLeadRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/get-started': typeof GetStartedRoute
   '/pricing': typeof PricingRoute
@@ -140,16 +171,20 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/twilio-consent': typeof TwilioConsentRoute
   '/voice-ai': typeof VoiceAiRoute
+  '/go/$slug': typeof GoSlugRoute
   '/security-assessments/$slug': typeof SecurityAssessmentsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/security-assessments/': typeof SecurityAssessmentsIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/api/public/advise': typeof ApiPublicAdviseRoute
+  '/api/public/digest': typeof ApiPublicDigestRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/get-started': typeof GetStartedRoute
   '/pricing': typeof PricingRoute
@@ -161,17 +196,22 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/twilio-consent': typeof TwilioConsentRoute
   '/voice-ai': typeof VoiceAiRoute
+  '/go/$slug': typeof GoSlugRoute
   '/security-assessments/$slug': typeof SecurityAssessmentsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/security-assessments': typeof SecurityAssessmentsIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/api/public/advise': typeof ApiPublicAdviseRoute
+  '/api/public/digest': typeof ApiPublicDigestRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/get-started': typeof GetStartedRoute
   '/pricing': typeof PricingRoute
@@ -183,11 +223,14 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/twilio-consent': typeof TwilioConsentRoute
   '/voice-ai': typeof VoiceAiRoute
+  '/go/$slug': typeof GoSlugRoute
   '/security-assessments/$slug': typeof SecurityAssessmentsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/security-assessments/': typeof SecurityAssessmentsIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/_authenticated/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/api/public/advise': typeof ApiPublicAdviseRoute
+  '/api/public/digest': typeof ApiPublicDigestRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRouteTypes {
@@ -195,6 +238,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/auth'
     | '/contact'
     | '/get-started'
     | '/pricing'
@@ -206,16 +250,20 @@ export interface FileRouteTypes {
     | '/terms'
     | '/twilio-consent'
     | '/voice-ai'
+    | '/go/$slug'
     | '/security-assessments/$slug'
     | '/services/$slug'
     | '/security-assessments/'
     | '/services/'
+    | '/admin/resources'
     | '/api/public/advise'
+    | '/api/public/digest'
     | '/api/public/lead'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/auth'
     | '/contact'
     | '/get-started'
     | '/pricing'
@@ -227,16 +275,21 @@ export interface FileRouteTypes {
     | '/terms'
     | '/twilio-consent'
     | '/voice-ai'
+    | '/go/$slug'
     | '/security-assessments/$slug'
     | '/services/$slug'
     | '/security-assessments'
     | '/services'
+    | '/admin/resources'
     | '/api/public/advise'
+    | '/api/public/digest'
     | '/api/public/lead'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
+    | '/auth'
     | '/contact'
     | '/get-started'
     | '/pricing'
@@ -248,17 +301,22 @@ export interface FileRouteTypes {
     | '/terms'
     | '/twilio-consent'
     | '/voice-ai'
+    | '/go/$slug'
     | '/security-assessments/$slug'
     | '/services/$slug'
     | '/security-assessments/'
     | '/services/'
+    | '/_authenticated/admin/resources'
     | '/api/public/advise'
+    | '/api/public/digest'
     | '/api/public/lead'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   GetStartedRoute: typeof GetStartedRoute
   PricingRoute: typeof PricingRoute
@@ -270,11 +328,13 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   TwilioConsentRoute: typeof TwilioConsentRoute
   VoiceAiRoute: typeof VoiceAiRoute
+  GoSlugRoute: typeof GoSlugRoute
   SecurityAssessmentsSlugRoute: typeof SecurityAssessmentsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   SecurityAssessmentsIndexRoute: typeof SecurityAssessmentsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiPublicAdviseRoute: typeof ApiPublicAdviseRoute
+  ApiPublicDigestRoute: typeof ApiPublicDigestRoute
   ApiPublicLeadRoute: typeof ApiPublicLeadRoute
 }
 
@@ -287,11 +347,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -371,6 +445,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoiceAiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/go/$slug': {
+      id: '/go/$slug'
+      path: '/go/$slug'
+      fullPath: '/go/$slug'
+      preLoaderRoute: typeof GoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/security-assessments/': {
       id: '/security-assessments/'
       path: '/security-assessments'
@@ -399,11 +480,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/resources': {
+      id: '/_authenticated/admin/resources'
+      path: '/admin/resources'
+      fullPath: '/admin/resources'
+      preLoaderRoute: typeof AuthenticatedAdminResourcesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/advise': {
       id: '/api/public/advise'
       path: '/api/public/advise'
       fullPath: '/api/public/advise'
       preLoaderRoute: typeof ApiPublicAdviseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/digest': {
+      id: '/api/public/digest'
+      path: '/api/public/digest'
+      fullPath: '/api/public/digest'
+      preLoaderRoute: typeof ApiPublicDigestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/lead': {
@@ -416,9 +511,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminResourcesRoute: typeof AuthenticatedAdminResourcesRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminResourcesRoute: AuthenticatedAdminResourcesRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   GetStartedRoute: GetStartedRoute,
   PricingRoute: PricingRoute,
@@ -430,11 +538,13 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   TwilioConsentRoute: TwilioConsentRoute,
   VoiceAiRoute: VoiceAiRoute,
+  GoSlugRoute: GoSlugRoute,
   SecurityAssessmentsSlugRoute: SecurityAssessmentsSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   SecurityAssessmentsIndexRoute: SecurityAssessmentsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiPublicAdviseRoute: ApiPublicAdviseRoute,
+  ApiPublicDigestRoute: ApiPublicDigestRoute,
   ApiPublicLeadRoute: ApiPublicLeadRoute,
 }
 export const routeTree = rootRouteImport

@@ -33,7 +33,9 @@ function PrivacyPage() {
       <p>
         We collect the information you submit directly — name, email, company, area of
         interest, and message content — plus standard server logs such as IP address,
-        user agent, and request time.
+        user agent, and request time. When you click a product link on our Resources page, we
+        count the click (which product, when, and which page it came from) — no cookies and no
+        personal details.
       </p>
 
       <h2>How we use it</h2>

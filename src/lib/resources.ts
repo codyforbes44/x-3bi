@@ -13,7 +13,25 @@ export type Resource = {
   blurb: string;
   url: string;
   section: ResourceSection;
+  /** Paste the approved affiliate tracking link here; it overrides `url`. */
+  affiliateUrl?: string;
 };
+
+export type ResourceWithSlug = Resource & { slug: string };
+
+export function slugify(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+/** Where a click should land: the tracking link if we have one, else the plain site. */
+export function destinationOf(r: Resource) {
+  return r.affiliateUrl?.trim() || r.url;
+}
+
+/** Short, counted link on 3bi.io for each product. */
+export function goPath(r: Resource) {
+  return `/go/${slugify(r.name)}`;
+}
 
 export const resourceSections: { key: ResourceSection; label: string; note: string }[] = [
   {
@@ -28,7 +46,7 @@ export const resourceSections: { key: ResourceSection; label: string; note: stri
   },
 ];
 
-export const resources: Resource[] = [
+const resourceList: Resource[] = [
   {
     name: "HoverAir Versa",
     maker: "Zero Zero Robotics",
@@ -114,3 +132,9 @@ export const resources: Resource[] = [
     section: "explore",
   },
 ];
+
+export const resources: ResourceWithSlug[] = resourceList.map((r) => ({ ...r, slug: slugify(r.name) }));
+
+export function resourceBySlug(slug: string) {
+  return resources.find((r) => r.slug === slug);
+}
