@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Info, Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { resources, resourceSections, type Resource, type ResourceSection, goPath } from "@/lib/resources";
 import { seo } from "@/lib/seo";
@@ -72,17 +72,6 @@ function CoolTechPage() {
         is and why it caught our attention.
       </PageHero>
 
-      <section className="mx-auto max-w-6xl px-5 pt-10">
-        <div className="panel flex items-start gap-3 border-primary/30 bg-primary/5 p-4">
-          <Info className="mt-0.5 size-5 shrink-0 text-primary" />
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            Some links may be affiliate links; we may earn a commission at no cost to you. It never changes what we put on this
-            page — we only list things we'd genuinely point a friend at. As an Amazon Associate, 3BI earns from qualifying
-            purchases.{" "}
-            <Link to="/affiliate-disclosure" className="text-primary underline underline-offset-4">Read our affiliate disclosure</Link>.
-          </p>
-        </div>
-      </section>
 
       {resourceSections.map((section) => {
         const items = resources.filter((r) => r.section === section.key);
