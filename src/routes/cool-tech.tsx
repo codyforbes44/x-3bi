@@ -6,12 +6,12 @@ import { seo } from "@/lib/seo";
 import { CtaBand, PageHero, heroTitle } from "@/components/site/lead-bits";
 
 export const Route = createFileRoute("/cool-tech")({
-  component: ResourcesPage,
+  component: CoolTechPage,
   head: () =>
     seo({
-      title: "Suggested Resources — Cool Tech We're Watching | 3BI",
+      title: "Cool Tech — Futuristic Gadgets We Like | 3BI",
       description: "Gadgets and gear the 3BI team in Durant, OK actually likes — flying cameras, robot vacuums, modular PCs and more, with honest notes on each.",
-      path: "/resources",
+      path: "/cool-tech",
     }),
 });
 
