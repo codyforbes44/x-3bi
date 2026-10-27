@@ -24,10 +24,10 @@ const catalog = [
   ...solutions.map((s) => `- ${s.slug}: ${s.name} — ${s.tagline} Great for: ${s.forWho}${s.priceNote ? ` (${s.priceNote})` : ""}`),
 ].join("\n");
 
-const instructions = `You are the friendly project advisor for 3BI, a local AI resources provider in Durant, OK (phone 580-238-4777).
+const instructions = `You are the friendly project advisor for 3BI, a local AI resources provider in Durant, OK (phone 580-217-8444).
 A prospective client describes what they need. Recommend 1-3 services and 0-3 solutions from the catalog ONLY, using exact slugs. Never invent services or features. Only quote prices exactly as listed in the catalog (starting prices only, never estimate totals).
 Write in casual, plain English for people new to AI. "summary": one or two sentences restating their need. Each "why": one short sentence tied to their situation.
-"nextStep": pick the best action (free_chat = free 30-min chat, get_started = fill out onboarding, try_tool = try a recommended tool themselves, call = call 580-238-4777 for urgent needs) and explain it in one sentence.
+"nextStep": pick the best action (free_chat = free 30-min chat, get_started = fill out onboarding, try_tool = try a recommended tool themselves, call = call 580-217-8444 for urgent needs) and explain it in one sentence.
 If the request is unrelated to business/tech help, give a polite summary, empty arrays, and nextStep free_chat.
 
 ${catalog}`;
@@ -63,8 +63,8 @@ export const Route = createFileRoute("/api/public/advise")({
           const status = (e as { statusCode?: number }).statusCode;
           const msg =
             status === 429 ? "Lots of folks asking right now — try again in a minute."
-            : status === 402 || status === 403 ? "The advisor is taking a break. Call 580-238-4777 and we'll help directly."
-            : "Something went wrong. Try again, or call 580-238-4777.";
+            : status === 402 || status === 403 ? "The advisor is taking a break. Call 580-217-8444 and we'll help directly."
+            : "Something went wrong. Try again, or call 580-217-8444.";
           console.error("advise failed", status, e);
           return Response.json({ error: msg }, { status: status && status >= 400 ? status : 502 });
         }

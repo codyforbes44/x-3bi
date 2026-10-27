@@ -111,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         alternateName: "Ʒʙɪ",
         url: "https://3bi.io",
         logo: "https://3bi.io/apple-touch-icon.png",
-        telephone: "+1-580-238-4777",
+        telephone: "+1-580-217-8444",
         email: "support@3bi.io",
         address: { "@type": "PostalAddress", addressLocality: "Durant", addressRegion: "OK", addressCountry: "US" },
         areaServed: ["Durant, OK", "Bryan County, OK", "Texoma", "United States"],

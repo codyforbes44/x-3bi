@@ -16,7 +16,7 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     seo({
       title: "Contact 3BI — Call, Text, or Message Us | Durant, OK",
-      description: "Reach 3BI in Durant, OK. Call or text 580-238-4777, email support@3bi.io, or send a quick message. We reply within one business day.",
+      description: "Reach 3BI in Durant, OK. Call or text 580-217-8444, email support@3bi.io, or send a quick message. We reply within one business day.",
       path: "/contact",
     }),
 });

@@ -29,6 +29,6 @@ export async function submitLead(lead: Lead): Promise<{ ok: boolean; error?: str
     if (!res.ok || !json.ok) return { ok: false, error: json.error ?? "Something went wrong. Please try again or give us a call." };
     return { ok: true };
   } catch {
-    return { ok: false, error: "Couldn't reach us just now. Please try again or call 580-238-4777." };
+    return { ok: false, error: "Couldn't reach us just now. Please try again or call 580-217-8444." };
   }
 }
