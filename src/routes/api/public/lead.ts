@@ -57,7 +57,7 @@ export const Route = createFileRoute("/api/public/lead")({
           });
         } catch {
           return Response.json(
-            { ok: false, error: "We couldn't send that just now. Please call 580-238-4777 or email support@3bi.io." },
+            { ok: false, error: "We couldn't send that just now. Please call 580-217-8444 or email support@3bi.io." },
             { status: 502 },
           );
         }
@@ -73,7 +73,7 @@ export const Route = createFileRoute("/api/public/lead")({
             to: d.email,
             replyTo: INBOX,
             subject: d.kind === "newsletter" ? "You're in — AI tips from 3BI" : "We got your message — 3BI",
-            html: `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.6"><p>Hi ${first},</p><p>${body}</p><p>Need us sooner? Call or text <a href="tel:+15802384777">580-238-4777</a>.</p><p>— The 3BI team, Durant, OK<br><a href="https://3bi.io">3bi.io</a></p></div>`,
+            html: `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.6"><p>Hi ${first},</p><p>${body}</p><p>Need us sooner? Call or text <a href="tel:+15802178444">580-217-8444</a>.</p><p>— The 3BI team, Durant, OK<br><a href="https://3bi.io">3bi.io</a></p></div>`,
           }).catch(() => undefined);
         }
 

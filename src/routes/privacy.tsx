@@ -88,7 +88,7 @@ function PrivacyPage() {
       <h2>Contact</h2>
       <p>
         Ʒʙɪ (3BI) · <a href="mailto:support@3bi.io">support@3bi.io</a> ·{" "}
-        <a href="tel:+15802384777">580-238-4777</a>
+        <a href="tel:+15802178444">580-217-8444</a>
       </p>
     </LegalPage>
   );
